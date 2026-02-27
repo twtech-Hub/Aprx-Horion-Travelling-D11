@@ -1,0 +1,2160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Apex Horizon Expeditions — Bespoke Ultra-Luxury Travel</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Raleway:wght@200;300;400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --obsidian: #080a0d;
+  --void: #0c0e12;
+  --carbon: #111318;
+  --graphite: #1a1d24;
+  --slate: #252830;
+  --mist: #8a8d96;
+  --silver: #b8bcc6;
+  --pearl: #e8e9ec;
+  --bone: #f2f0eb;
+  --gold: #c9a96e;
+  --gold-dim: #9d7a4a;
+  --gold-glow: rgba(201,169,110,0.12);
+  --copper: #a0714a;
+  --white: #ffffff;
+  --accent-line: rgba(201,169,110,0.25);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Raleway', sans-serif;
+  background: var(--obsidian);
+  color: var(--pearl);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CUSTOM CURSOR ── */
+#cursor-dot {
+  position: fixed; top:0; left:0; z-index: 99999;
+  width: 6px; height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%,-50%);
+  transition: transform 0.05s linear;
+  mix-blend-mode: difference;
+}
+
+:root {
+    --gold: #c9a96e; --gold-dim: #8e774d; --pearl: #f4f1ea;
+    --mist: #a8a8a8; --void: #0a0a0a; --obsidian: #111111; --carbon: #1a1a1a;
+  }
+  
+  /* Critical fix: ensures revealed elements are visible */
+  .fade-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: revealIn 1s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+  }
+  .fade-delay-1 { animation-delay: 0.2s; }
+  .fade-delay-2 { animation-delay: 0.4s; }
+  .fade-delay-3 { animation-delay: 0.6s; }
+  
+  @keyframes revealIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Parallax and layout fixes */
+  .parallax-hero { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; z-index: 1; }
+  .hero-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.5); z-index: 2; }
+  .section-pad { padding: 100px 0; }
+  .img-zoom { overflow: hidden; }
+  .img-moody { width: 100%; transition: transform 0.5s; }
+  .img-zoom:hover .img-moody { transform: scale(1.05); }
+#cursor-ring {
+  position: fixed; top:0; left:0; z-index: 99998;
+  width: 36px; height: 36px;
+  border: 1px solid rgba(201,169,110,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%,-50%);
+  transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+}
+body.cursor-expand #cursor-ring {
+  width: 64px; height: 64px;
+  border-color: rgba(201,169,110,0.8);
+}
+
+/* ── VIEWS / ROUTER ── */
+.view { display:none; min-height:100vh; }
+.view.active { display:block; }
+
+/* ── NAVBAR ── */
+#navbar {
+  position: fixed; top:0; left:0; right:0; z-index: 1000;
+  padding: 1.8rem 3rem;
+  display: flex; align-items:center; justify-content:space-between;
+  transition: background 0.6s ease, padding 0.4s ease;
+}
+#navbar.scrolled {
+  background: rgba(8,10,13,0.92);
+  backdrop-filter: blur(20px);
+  padding: 1.1rem 3rem;
+  border-bottom: 1px solid rgba(201,169,110,0.08);
+}
+.nav-wordmark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem; font-weight: 300;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--pearl);
+  cursor: pointer;
+}
+.nav-wordmark span { color: var(--gold); }
+.nav-links { display:flex; gap:2.8rem; align-items:center; }
+.nav-link {
+  font-size: 0.68rem; font-weight: 500;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--mist); cursor: pointer;
+  position: relative; transition: color 0.3s;
+}
+.nav-link::after {
+  content:''; position:absolute; bottom:-4px; left:0;
+  width:0; height:1px; background: var(--gold);
+  transition: width 0.4s ease;
+}
+.nav-link:hover, .nav-link.active { color: var(--pearl); }
+.nav-link:hover::after, .nav-link.active::after { width:100%; }
+.nav-cta {
+  font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--gold); border: 1px solid rgba(201,169,110,0.4);
+  padding: 0.65rem 1.6rem; cursor: pointer;
+  transition: all 0.4s ease; font-weight: 400;
+}
+.nav-cta:hover {
+  background: var(--gold-glow);
+  border-color: rgba(201,169,110,0.8);
+  color: var(--gold);
+}
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+.hamburger span {
+  display:block; width:22px; height:1px; background: var(--silver);
+  transition: all 0.3s;
+}
+
+/* ── MOBILE OVERLAY MENU ── */
+#mobile-menu {
+  position: fixed; inset:0; z-index:999;
+  background: var(--void);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  opacity:0; pointer-events:none;
+  transition: opacity 0.5s ease;
+}
+#mobile-menu.open { opacity:1; pointer-events:all; }
+.mobile-nav-link {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem; font-weight: 300;
+  letter-spacing: 0.08em;
+  color: var(--silver); cursor:pointer;
+  margin: 0.5rem 0;
+  transition: color 0.3s;
+}
+.mobile-nav-link:hover { color: var(--gold); }
+
+/* ── TYPOGRAPHY ── */
+.display-xl {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 8vw, 8rem);
+  font-weight: 300; line-height: 1.0;
+  letter-spacing: -0.01em;
+}
+.display-lg {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 5.5rem);
+  font-weight: 300; line-height: 1.05;
+}
+.display-md {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 3.5vw, 3.2rem);
+  font-weight: 300; line-height: 1.2;
+}
+.display-sm {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  font-weight: 400; line-height: 1.35;
+}
+.label {
+  font-size: 0.62rem; font-weight: 500;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold);
+}
+.body-refined {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.05rem; line-height: 1.85;
+  color: var(--mist); font-weight: 400;
+}
+
+/* ── GOLD LINE DIVIDER ── */
+.gold-line {
+  width: 48px; height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  margin: 1.2rem 0;
+}
+.gold-line-center { margin: 1.2rem auto; }
+
+/* ── BUTTONS ── */
+.btn-ghost {
+  display: inline-flex; align-items:center; gap: 0.8rem;
+  font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+  font-weight: 500; color: var(--pearl);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 1rem 2.2rem; cursor: pointer;
+  transition: all 0.4s ease; background: transparent;
+  font-family: 'Raleway', sans-serif;
+}
+.btn-ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: var(--gold-glow);
+}
+.btn-gold {
+  display: inline-flex; align-items:center; gap: 0.8rem;
+  font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+  font-weight: 500; color: var(--obsidian);
+  background: var(--gold);
+  padding: 1rem 2.4rem; cursor: pointer;
+  transition: all 0.4s ease; border: 1px solid var(--gold);
+  font-family: 'Raleway', sans-serif;
+}
+.btn-gold:hover { background: #d4b47a; }
+
+/* ── SECTION SPACING ── */
+.section-pad { padding: 7rem 0; }
+.section-pad-sm { padding: 4rem 0; }
+.container { max-width: 1320px; margin: 0 auto; padding: 0 2.5rem; }
+.container-wide { max-width: 1600px; margin: 0 auto; padding: 0 2.5rem; }
+
+/* ── CARDS ── */
+.expedition-card {
+  position:relative; overflow:hidden;
+  background: var(--carbon);
+  cursor: pointer;
+  transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.expedition-card:hover { transform: translateY(-6px); }
+.expedition-card img {
+  width:100%; height:100%; object-fit:cover;
+  transition: transform 0.8s cubic-bezier(0.16,1,0.3,1);
+  filter: brightness(0.7);
+}
+.expedition-card:hover img { transform: scale(1.05); filter: brightness(0.55); }
+.expedition-card .card-overlay {
+  position:absolute; inset:0;
+  background: linear-gradient(0deg, rgba(8,10,13,0.9) 0%, transparent 55%);
+}
+.expedition-card .card-content {
+  position:absolute; bottom:0; left:0; right:0;
+  padding: 2rem;
+}
+
+/* ── IMAGE HOVER ZOOM ── */
+.img-zoom { overflow:hidden; }
+.img-zoom img {
+  width:100%; height:100%; object-fit:cover;
+  transition: transform 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+.img-zoom:hover img { transform: scale(1.06); }
+
+/* ── HORIZONTAL SCROLL ── */
+.h-scroll-wrapper {
+  overflow-x: auto; overflow-y: hidden;
+  display:flex; gap: 1.5rem;
+  padding: 0 2.5rem 2rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--graphite) transparent;
+}
+.h-scroll-wrapper::-webkit-scrollbar { height: 2px; }
+.h-scroll-wrapper::-webkit-scrollbar-track { background: var(--graphite); }
+.h-scroll-wrapper::-webkit-scrollbar-thumb { background: var(--gold-dim); }
+.h-scroll-item { scroll-snap-align: start; flex-shrink:0; }
+
+/* ── FORM ELEMENTS ── */
+.form-field {
+  width:100%; background: transparent;
+  border: none; border-bottom: 1px solid rgba(255,255,255,0.12);
+  color: var(--pearl); padding: 0.9rem 0;
+  font-family: 'EB Garamond', serif; font-size: 1rem;
+  transition: border-color 0.3s; outline:none;
+  letter-spacing: 0.03em;
+}
+.form-field:focus { border-bottom-color: var(--gold); }
+.form-field::placeholder { color: var(--mist); font-style: italic; }
+.form-label {
+  font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--mist); display:block; margin-bottom: 0.5rem; font-weight:500;
+}
+.form-select {
+  -webkit-appearance:none; appearance:none;
+  background: var(--graphite) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238a8d96'/%3E%3C/svg%3E") no-repeat right 1rem center;
+}
+
+/* ── TOAST ── */
+.toast {
+  position:fixed; bottom:2.5rem; right:2.5rem; z-index:9999;
+  background: var(--graphite);
+  border-left: 2px solid var(--gold);
+  padding: 1.2rem 2rem; color: var(--silver);
+  font-size: 0.78rem; letter-spacing: 0.06em;
+  transform: translateX(120%);
+  transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
+  max-width: 320px;
+}
+.toast.show { transform: translateX(0); }
+
+/* ── GLOBAL CONCIERGE FLOAT ── */
+#global-concierge {
+  position:fixed; bottom:2.5rem; left:2.5rem; z-index:998;
+  display:flex; align-items:center; gap:0.8rem;
+  background: var(--graphite); border: 1px solid rgba(201,169,110,0.2);
+  padding: 0.85rem 1.4rem; cursor:pointer;
+  transition: all 0.4s ease;
+}
+#global-concierge:hover {
+  border-color: rgba(201,169,110,0.6);
+  background: rgba(26,29,36,0.98);
+}
+#global-concierge .pulse-dot {
+  width:7px; height:7px; border-radius:50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 0 rgba(34,197,94,0.4);
+  animation: pulse-green 2s infinite;
+}
+@keyframes pulse-green {
+  0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.4); }
+  70% { box-shadow: 0 0 0 8px rgba(34,197,94,0); }
+  100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+}
+
+/* ── STEP INDICATOR ── */
+.step-dot {
+  width:8px; height:8px; border-radius:50%;
+  border: 1px solid rgba(201,169,110,0.4);
+  transition: all 0.3s;
+}
+.step-dot.active { background: var(--gold); border-color: var(--gold); }
+
+/* ── EXCLUSIVITY BADGE ── */
+.excl-badge {
+  display:inline-flex; align-items:center; gap:0.5rem;
+  border: 1px solid rgba(201,169,110,0.3);
+  padding: 0.35rem 0.9rem;
+  font-size: 0.58rem; letter-spacing: 0.2em; text-transform:uppercase;
+  color: var(--gold); background: rgba(201,169,110,0.05);
+}
+
+/* ── MASONRY GRID ── */
+.masonry {
+  columns: 3; column-gap: 1.5rem;
+}
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+}
+
+/* ── PARALLAX HERO ── */
+.parallax-hero {
+  position:relative; height:100vh; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+}
+.parallax-hero .hero-bg {
+  position:absolute; inset:0;
+  background-attachment: fixed;
+  background-size: cover; background-position: center;
+}
+.parallax-hero .hero-overlay {
+  position:absolute; inset:0;
+  background: linear-gradient(
+    135deg,
+    rgba(8,10,13,0.85) 0%,
+    rgba(8,10,13,0.4) 50%,
+    rgba(8,10,13,0.75) 100%
+  );
+}
+
+/* ── STAT CARD ── */
+.stat-card {
+  border-top: 1px solid rgba(201,169,110,0.2);
+  padding-top: 1.5rem;
+}
+
+/* ── FLEET SLIDER ── */
+.fleet-slide { display:none; }
+.fleet-slide.active { display:grid; }
+
+/* ── READING PROGRESS ── */
+#reading-bar {
+  position:fixed; top:0; left:0; z-index:10001;
+  height:2px; background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+  width:0%; transition: width 0.1s linear;
+}
+
+/* ── FADE ANIMATIONS ── */
+.fade-reveal {
+  opacity:0; transform: translateY(28px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.fade-reveal.in { opacity:1; transform: translateY(0); }
+.fade-delay-1 { transition-delay: 0.12s; }
+.fade-delay-2 { transition-delay: 0.24s; }
+.fade-delay-3 { transition-delay: 0.36s; }
+.fade-delay-4 { transition-delay: 0.48s; }
+
+/* ── GRAIN OVERLAY ── */
+body::before {
+  content:'';
+  position:fixed; inset:0; z-index:9997;
+  pointer-events:none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  opacity: 0.4;
+}
+
+/* ── HORIZONTAL RULE ── */
+.hr-gold {
+  border:none; border-top: 1px solid rgba(201,169,110,0.12);
+  margin: 0;
+}
+
+/* ── TEXT REVEAL CLIP ── */
+.clip-reveal {
+  overflow:hidden; display:block;
+}
+.clip-inner {
+  display:block;
+  transform: translateY(105%);
+  transition: transform 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+.clip-inner.revealed { transform: translateY(0); }
+
+/* ── IMAGE FILTER ── */
+.img-dark { filter: brightness(0.55) contrast(1.05); }
+.img-moody { filter: brightness(0.65) saturate(0.85); }
+
+/* ── TIMEZONE ── */
+.timezone-item {
+  border-left: 1px solid rgba(201,169,110,0.15);
+  padding-left: 1.2rem;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width:768px) {
+  .nav-links { display:none; }
+  .hamburger { display:flex; }
+  .masonry { columns:1; }
+  #navbar { padding:1.2rem 1.5rem; }
+  .container { padding:0 1.5rem; }
+  .h-scroll-wrapper { padding:0 1.5rem 1.5rem; }
+  #global-concierge { bottom:1.5rem; left:1.5rem; }
+  .toast { right:1rem; bottom:1rem; left:1rem; max-width:100%; }
+  .display-xl { font-size: clamp(2.8rem,12vw,5rem); }
+}
+@media (max-width:480px) {
+  .section-pad { padding:4rem 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- READING BAR -->
+<div id="reading-bar"></div>
+
+<!-- CUSTOM CURSOR -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- GLOBAL CONCIERGE FLOAT -->
+<div id="global-concierge" onclick="navigate('concierge')">
+  <div class="pulse-dot"></div>
+  <div>
+    <div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:2px">24 / 7 Global Concierge</div>
+    <div style="font-size:0.72rem;color:var(--silver)">Available Worldwide</div>
+  </div>
+</div>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu">
+  <div style="position:absolute;top:1.5rem;right:1.8rem;cursor:pointer;font-size:1.5rem;color:var(--mist)" onclick="closeMobileMenu()">✕</div>
+  <div style="text-align:center">
+    <div class="mobile-nav-link" onclick="navigate('discover');closeMobileMenu()">Discover</div>
+    <div class="mobile-nav-link" onclick="navigate('expeditions');closeMobileMenu()">Expeditions</div>
+    <div class="mobile-nav-link" onclick="navigate('jet');closeMobileMenu()">Private Jet</div>
+    <div class="mobile-nav-link" onclick="navigate('concierge');closeMobileMenu()">Concierge</div>
+    <div class="mobile-nav-link" onclick="navigate('editorial');closeMobileMenu()">Editorial</div>
+    <div style="margin-top:2rem">
+      <div class="btn-ghost" onclick="navigate('concierge');closeMobileMenu()">Request Inquiry</div>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-wordmark" onclick="navigate('discover')">Apex <span>Horizon</span></div>
+  <div class="nav-links">
+    <span class="nav-link active" data-view="discover" onclick="navigate('discover')">Discover</span>
+    <span class="nav-link" data-view="expeditions" onclick="navigate('expeditions')">Expeditions</span>
+    <span class="nav-link" data-view="jet" onclick="navigate('jet')">Private Jet</span>
+    <span class="nav-link" data-view="editorial" onclick="navigate('editorial')">Editorial</span>
+    <div class="nav-cta" onclick="navigate('concierge')">Request Inquiry</div>
+  </div>
+  <div class="hamburger" onclick="openMobileMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════
+     VIEW: DISCOVER (HOME)
+═══════════════════════════════════════════════════ -->
+<div class="view active" id="view-discover">
+
+  <section class="parallax-hero" style="height:100vh">
+    <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1540946485063-a40da27545f8?q=80&w=1920&auto=format&fit=crop')"></div>
+    <div class="hero-overlay"></div>
+    <div class="container" style="position:relative;z-index:2;max-width:900px">
+      <div style="margin-bottom:1.5rem">
+        <span class="label fade-reveal">By Invitation or Inquiry Only</span>
+      </div>
+      <div class="display-xl fade-reveal fade-delay-1" style="color:var(--pearl);margin-bottom:1.5rem">
+        The World<br/><em style="color:var(--gold)">Reimagined</em>
+      </div>
+      <p class="body-refined fade-reveal fade-delay-2" style="max-width:520px;margin-bottom:3rem;font-size:1.15rem">
+        Private expeditions to the world's final frontiers. Curated for the few who desire beyond the extraordinary.
+      </p>
+      <div class="flex gap-4 flex-wrap fade-reveal fade-delay-3">
+        <div class="btn-gold" onclick="navigate('expeditions')">Explore Expeditions</div>
+        <div class="btn-ghost" onclick="navigate('concierge')">Request a Dossier</div>
+      </div>
+    </div>
+    <div style="position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);text-align:center;z-index:2">
+      <div class="label" style="opacity:0.5;margin-bottom:0.8rem;font-size:0.55rem">Scroll</div>
+      <div style="width:1px;height:48px;background:linear-gradient(180deg,var(--gold),transparent);margin:0 auto;animation:scrollPulse 1.8s ease infinite"></div>
+    </div>
+    <style>@keyframes scrollPulse{0%,100%{opacity:0.3;transform:scaleY(0.7) translateX(-50%)}50%{opacity:1;transform:scaleY(1) translateX(-50%)}}</style>
+  </section>
+
+  <section class="section-pad" style="background:var(--void)">
+    <div class="container">
+      <div style="max-width:800px;margin:0 auto;text-align:center">
+        <div class="label fade-reveal" style="margin-bottom:1.5rem">The Philosophy</div>
+        <div class="display-md fade-reveal fade-delay-1" style="color:var(--pearl);line-height:1.4;margin-bottom:3rem">
+          "We do not sell travel. We architect memory. Each expedition is a singular composition — part geography, part culture, part silence."
+        </div>
+        <div class="gold-line gold-line-center fade-reveal fade-delay-2"></div>
+        <p class="body-refined fade-reveal fade-delay-3" style="margin-top:1.5rem">
+          Apex Horizon was founded on a single premise: that the rarest resource on earth is not oil or diamonds, but a truly unrepeatable experience. Our small team of expedition architects — former diplomats, marine biologists, alpine guides, and Michelin-starred chefs — assemble around your vision. The result is never a package. It is a world, built for you alone.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad" style="background:var(--obsidian)">
+    <div class="container-wide">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4rem;padding:0 2.5rem">
+        <div>
+          <div class="label fade-reveal">Featured Expeditions</div>
+          <div class="gold-line fade-reveal fade-delay-1"></div>
+          <div class="display-lg fade-reveal fade-delay-2" style="margin-top:0.5rem">Where Few<br/>Have Stood</div>
+        </div>
+        <div class="btn-ghost fade-reveal" onclick="navigate('expeditions')">View All →</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;padding:0 2.5rem" class="expedition-grid">
+
+        <div class="expedition-card fade-reveal" style="height:580px; position:relative">
+          <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=800&auto=format&fit=crop" style="width:100%; height:100%; object-fit:cover" alt="Antarctica"/>
+          <div class="card-overlay" style="position:absolute; inset:0; background:linear-gradient(to top, var(--void), transparent)"></div>
+          <div class="card-content" style="position:absolute; bottom:20px; left:20px; right:20px">
+            <div class="excl-badge" style="margin-bottom:1rem">Tier I · Extreme</div>
+            <div class="label" style="margin-bottom:0.5rem;opacity:0.7">Antarctica</div>
+            <div class="display-sm" style="color:var(--pearl);margin-bottom:0.8rem">White Silence Expedition</div>
+            <p style="font-size:0.8rem;color:var(--mist);line-height:1.6;margin-bottom:1.2rem">Private icebreaker access. Glacial glamping beneath the Aurora Australis. Your own penguin colony at dawn.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div class="label" style="opacity:0.6;font-size:0.55rem">From</div>
+                <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;color:var(--gold)">$340,000</div>
+              </div>
+              <div class="btn-ghost" style="padding:0.6rem 1.2rem;font-size:0.6rem" onclick="navigate('concierge')">Inquire</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="expedition-card fade-reveal fade-delay-1" style="height:580px; position:relative">
+          <img src="https://images.unsplash.com/photo-1439130490301-25e322d88054?q=80&w=800&auto=format&fit=crop" style="width:100%; height:100%; object-fit:cover" alt="Private Island"/>
+          <div class="card-overlay" style="position:absolute; inset:0; background:linear-gradient(to top, var(--void), transparent)"></div>
+          <div class="card-content" style="position:absolute; bottom:20px; left:20px; right:20px">
+            <div class="excl-badge" style="margin-bottom:1rem">Tier II · Exclusive</div>
+            <div class="label" style="margin-bottom:0.5rem;opacity:0.7">Maldives</div>
+            <div class="display-sm" style="color:var(--pearl);margin-bottom:0.8rem">Private Island Buyout</div>
+            <p style="font-size:0.8rem;color:var(--mist);line-height:1.6;margin-bottom:1.2rem">Complete island sovereignty. 12 overwater villas, personal marine biologist, bioluminescent night diving.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div class="label" style="opacity:0.6;font-size:0.55rem">From</div>
+                <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;color:var(--gold)">$185,000</div>
+              </div>
+              <div class="btn-ghost" style="padding:0.6rem 1.2rem;font-size:0.6rem" onclick="navigate('concierge')">Inquire</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="expedition-card fade-reveal fade-delay-2" style="height:580px; position:relative">
+          <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?q=80&w=800&auto=format&fit=crop" style="width:100%; height:100%; object-fit:cover" alt="Patagonia"/>
+          <div class="card-overlay" style="position:absolute; inset:0; background:linear-gradient(to top, var(--void), transparent)"></div>
+          <div class="card-content" style="position:absolute; bottom:20px; left:20px; right:20px">
+            <div class="excl-badge" style="margin-bottom:1rem">Tier I · Remote</div>
+            <div class="label" style="margin-bottom:0.5rem;opacity:0.7">Patagonia</div>
+            <div class="display-sm" style="color:var(--pearl);margin-bottom:0.8rem">Edge of the World</div>
+            <p style="font-size:0.8rem;color:var(--mist);line-height:1.6;margin-bottom:1.2rem">Helicopter glacier landings. Private gaucho estancias. Fly-fishing with a world champion guide.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div class="label" style="opacity:0.6;font-size:0.55rem">From</div>
+                <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;color:var(--gold)">$128,000</div>
+              </div>
+              <div class="btn-ghost" style="padding:0.6rem 1.2rem;font-size:0.6rem" onclick="navigate('concierge')">Inquire</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad" style="background:var(--carbon)">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:3.5rem">
+        <div class="label fade-reveal">Atlas of Possibility</div>
+        <div class="gold-line gold-line-center fade-reveal fade-delay-1"></div>
+        <div class="display-lg fade-reveal fade-delay-2" style="margin-top:0.5rem">Where We Operate</div>
+      </div>
+      <div class="fade-reveal" style="position:relative;border:1px solid rgba(201,169,110,0.1);overflow:hidden">
+        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=1600&auto=format&fit=crop" alt="Global Map" style="width:100%;height:480px;object-fit:cover;filter:brightness(0.3) saturate(0.4) sepia(0.3)"/>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+          <div style="text-align:center">
+            <div class="display-md" style="color:var(--gold);margin-bottom:0.8rem">63 Countries</div>
+            <p class="label" style="opacity:0.6">Interactive Atlas — Available in Client Portal</p>
+          </div>
+        </div>
+        <div style="position:absolute;top:30%;left:18%;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(201,169,110,0.2);cursor:pointer" title="Iceland"></div>
+        <div style="position:absolute;top:22%;left:48%;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(201,169,110,0.2);cursor:pointer" title="Maldives"></div>
+        <div style="position:absolute;top:72%;left:28%;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(201,169,110,0.2);cursor:pointer" title="Patagonia"></div>
+        <div style="position:absolute;top:85%;left:55%;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(201,169,110,0.2);cursor:pointer" title="Antarctica"></div>
+        <div style="position:absolute;top:18%;left:72%;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(201,169,110,0.2);cursor:pointer" title="Japan Alps"></div>
+        <div style="position:absolute;top:35%;left:82%;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(201,169,110,0.2);cursor:pointer" title="Micronesia"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:3rem">
+        <div class="stat-card fade-reveal">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:var(--gold)">63</div>
+          <div class="label" style="margin-top:0.4rem;opacity:0.6">Countries Served</div>
+        </div>
+        <div class="stat-card fade-reveal fade-delay-1">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:var(--gold)">14</div>
+          <div class="label" style="margin-top:0.4rem;opacity:0.6">Years Curating</div>
+        </div>
+        <div class="stat-card fade-reveal fade-delay-2">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:var(--gold)">100%</div>
+          <div class="label" style="margin-top:0.4rem;opacity:0.6">Private Itineraries</div>
+        </div>
+        <div class="stat-card fade-reveal fade-delay-3">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:var(--gold)">48h</div>
+          <div class="label" style="margin-top:0.4rem;opacity:0.6">Max Response Time</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad" style="background:var(--void)">
+    <div class="container-wide">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;padding:0 2.5rem">
+        <div>
+          <div class="label fade-reveal" style="margin-bottom:1rem">The Art of Travel</div>
+          <div class="gold-line fade-reveal fade-delay-1"></div>
+          <div class="display-md fade-reveal fade-delay-2" style="margin:1rem 0 2rem">Every Detail<br/>Considered</div>
+          <p class="body-refined fade-reveal fade-delay-3" style="margin-bottom:1.5rem">From the thread count of your Antarctic sleeping bag to the acoustics of your underwater dining chamber — nothing at Apex Horizon is accidental. We obsess over micro-details that most travelers never notice, precisely because noticing them ruins the magic.</p>
+          <p class="body-refined fade-reveal fade-delay-4">Our expedition architects spend a minimum of 180 days per year in the field, personally vetting every chef, every guide, every helicopter pilot, every mattress. What you receive is not a trip — it is the distillation of obsession.</p>
+          <div style="margin-top:2.5rem" class="fade-reveal">
+            <div class="btn-ghost" onclick="navigate('concierge')">Begin Your Inquiry →</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem" class="fade-reveal">
+          <div class="img-zoom" style="height:300px">
+            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=600&auto=format&fit=crop" alt="Luxury Chalet" class="img-moody"/>
+          </div>
+          <div class="img-zoom" style="height:300px;margin-top:2rem">
+            <img src="https://images.unsplash.com/photo-1578898887932-dce23a595ad4?q=80&w=600&auto=format&fit=crop" alt="Private Jet Interior" class="img-moody"/>
+          </div>
+          <div class="img-zoom" style="height:200px">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=600&auto=format&fit=crop" alt="Fine Dining" class="img-moody"/>
+          </div>
+          <div class="img-zoom" style="height:200px;margin-top:-2rem">
+            <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=600&auto=format&fit=crop" alt="Ocean Diving" class="img-moody"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad" style="background:var(--obsidian)">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:4rem">
+        <div class="label fade-reveal">Client Testimonials</div>
+        <div class="gold-line gold-line-center fade-reveal fade-delay-1"></div>
+        <div class="display-md fade-reveal fade-delay-2" style="margin-top:0.5rem">Anonymous, by Design</div>
+        <p class="body-refined fade-reveal fade-delay-3" style="margin-top:1rem;max-width:440px;margin-left:auto;margin-right:auto;font-size:0.9rem">Our clients' identities are their own. These are fragments — shared with permission.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem">
+        <div class="fade-reveal" style="padding:2.5rem;border:1px solid rgba(255,255,255,0.05);background:var(--carbon)">
+          <div style="font-size:2.5rem;color:var(--gold-dim);margin-bottom:1.5rem;font-family:'Cormorant Garamond',serif;line-height:1">"</div>
+          <p class="body-refined" style="font-size:0.95rem;font-style:italic;margin-bottom:1.5rem">"I have stayed at every major resort in the world. Apex Horizon showed me what those places were hiding: the silence behind the silence, the view behind the view."</p>
+          <div class="hr-gold" style="height:1px; background:var(--gold); opacity:0.2"></div>
+          <div style="margin-top:1rem">
+            <div class="label" style="opacity:0.5">Anonymous</div>
+            <div style="font-size:0.75rem;color:var(--mist);margin-top:0.2rem">Fortune 100 Executive · Antarctica Expedition</div>
+          </div>
+        </div>
+        <div class="fade-reveal fade-delay-1" style="padding:2.5rem;border:1px solid rgba(255,255,255,0.05);background:var(--carbon)">
+          <div style="font-size:2.5rem;color:var(--gold-dim);margin-bottom:1.5rem;font-family:'Cormorant Garamond',serif;line-height:1">"</div>
+          <p class="body-refined" style="font-size:0.95rem;font-style:italic;margin-bottom:1.5rem">"My anniversary required a private island, a Michelin chef flown in from Tokyo, and a submarine. They delivered all three within 11 days of my first inquiry."</p>
+          <div class="hr-gold" style="height:1px; background:var(--gold); opacity:0.2"></div>
+          <div style="margin-top:1rem">
+            <div class="label" style="opacity:0.5">Anonymous</div>
+            <div style="font-size:0.75rem;color:var(--mist);margin-top:0.2rem">Technology Founder · Maldives Private Island</div>
+          </div>
+        </div>
+        <div class="fade-reveal fade-delay-2" style="padding:2.5rem;border:1px solid rgba(255,255,255,0.05);background:var(--carbon)">
+          <div style="font-size:2.5rem;color:var(--gold-dim);margin-bottom:1.5rem;font-family:'Cormorant Garamond',serif;line-height:1">"</div>
+          <p class="body-refined" style="font-size:0.95rem;font-style:italic;margin-bottom:1.5rem">"When you ask for the unreasonable and they say yes, you understand why nothing else is possible. I cannot imagine planning anything with another team."</p>
+          <div class="hr-gold" style="height:1px; background:var(--gold); opacity:0.2"></div>
+          <div style="margin-top:1rem">
+            <div class="label" style="opacity:0.5">Anonymous</div>
+            <div style="font-size:0.75rem;color:var(--mist);margin-top:0.2rem">Investment House Principal · Sahara Private Camp</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad-sm" style="background:var(--void);border-top:1px solid rgba(201,169,110,0.06);border-bottom:1px solid rgba(201,169,110,0.06)">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:2.5rem">
+        <div class="label fade-reveal" style="opacity:0.5">Curated Partnerships</div>
+      </div>
+      <div style="display:flex;justify-content:center;align-items:center;gap:4rem;flex-wrap:wrap;opacity:0.35" class="fade-reveal">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;letter-spacing:0.15em">AMAN</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;letter-spacing:0.15em">BVLGARI HOTELS</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;letter-spacing:0.15em">GULFSTREAM</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;letter-spacing:0.15em">PATEK PHILIPPE</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;letter-spacing:0.15em">ROLEX</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;letter-spacing:0.15em">NETJETS</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad" style="background:var(--obsidian)">
+    <div class="container-wide">
+      <div style="text-align:center;margin-bottom:3.5rem">
+        <div class="label fade-reveal">The Visual World</div>
+        <div class="gold-line gold-line-center fade-reveal fade-delay-1"></div>
+        <div class="display-lg fade-reveal fade-delay-2" style="margin-top:0.5rem">A Glimpse Beyond</div>
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto;gap:1.5rem;padding:0 2.5rem">
+        <div class="img-zoom fade-reveal" style="grid-row:span 2;height:550px">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=800&auto=format&fit=crop" alt="Mountain Summit" class="img-moody" style="width:100%; height:100%; object-fit:cover"/>
+        </div>
+        <div class="img-zoom fade-reveal fade-delay-1" style="height:265px">
+          <img src="https://images.unsplash.com/photo-1682686581498-5e85c7228119?q=80&w=600&auto=format&fit=crop" alt="Desert Dunes" class="img-moody" style="width:100%; height:100%; object-fit:cover"/>
+        </div>
+        <div class="img-zoom fade-reveal fade-delay-2" style="height:265px">
+          <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?q=80&w=600&auto=format&fit=crop" alt="Arctic Landscape" class="img-moody" style="width:100%; height:100%; object-fit:cover"/>
+        </div>
+        <div class="img-zoom fade-reveal fade-delay-1" style="height:265px">
+          <img src="https://images.unsplash.com/photo-1504551954986-d5a9a9a5f9b3?q=80&w=600&auto=format&fit=crop" alt="Jungle Canopy" class="img-moody" style="width:100%; height:100%; object-fit:cover"/>
+        </div>
+        <div class="img-zoom fade-reveal fade-delay-2" style="height:265px">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=600&auto=format&fit=crop" alt="Crystal Waters" class="img-moody" style="width:100%; height:100%; object-fit:cover"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background:var(--void);padding:5rem 0 3rem;border-top:1px solid rgba(201,169,110,0.08)">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;margin-bottom:4rem">
+        <div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;letter-spacing:0.2em;margin-bottom:0.3rem;color:var(--pearl)">APEX <span style="color:var(--gold)">HORIZON</span></div>
+          <div class="label" style="opacity:0.4;margin-bottom:1.5rem;font-size:0.55rem">EXPEDITIONS · SINCE 2010</div>
+          <p style="font-size:0.8rem;color:var(--mist);line-height:1.8;max-width:280px">Bespoke travel architecture for those who have seen the world and yearn to see beyond it.</p>
+          <div style="margin-top:1.5rem;display:flex;align-items:center;gap:0.5rem">
+            <div style="width:6px;height:6px;border-radius:50%;background:#22c55e"></div>
+            <span style="font-size:0.68rem;color:var(--mist);letter-spacing:0.08em">Secure 256-bit Connection</span>
+          </div>
+        </div>
+        <div>
+          <div class="label" style="margin-bottom:1.2rem;opacity:0.5">Navigate</div>
+          <div style="display:flex;flex-direction:column;gap:0.7rem">
+            <span style="font-size:0.8rem;color:var(--mist);cursor:pointer;transition:color 0.3s" onclick="navigate('expeditions')">Expeditions</span>
+            <span style="font-size:0.8rem;color:var(--mist);cursor:pointer;transition:color 0.3s" onclick="navigate('jet')">Private Aviation</span>
+            <span style="font-size:0.8rem;color:var(--mist);cursor:pointer;transition:color 0.3s" onclick="navigate('concierge')">The Concierge</span>
+            <span style="font-size:0.8rem;color:var(--mist);cursor:pointer;transition:color 0.3s" onclick="navigate('editorial')">Editorial</span>
+          </div>
+        </div>
+        <div>
+          <div class="label" style="margin-bottom:1.2rem;opacity:0.5">Contact</div>
+          <div style="display:flex;flex-direction:column;gap:0.7rem;font-size:0.8rem;color:var(--mist)">
+            <span>+1 212 000 0000</span>
+            <span>+44 20 0000 0000</span>
+            <span>inquire@apexhorizon.com</span>
+            <div class="btn-ghost" style="margin-top:0.8rem;padding:0.6rem 1.2rem;font-size:0.58rem;display:inline-block;cursor:pointer" onclick="navigate('concierge')">Request Inquiry</div>
+          </div>
+        </div>
+        <div>
+          <div class="label" style="margin-bottom:1.2rem;opacity:0.5">Global Time</div>
+          <div style="display:flex;flex-direction:column;gap:0.8rem">
+            <div class="timezone-item">
+              <div style="font-size:0.65rem;color:var(--mist);letter-spacing:0.05em">New York</div>
+              <div id="tz-ny" style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--pearl)">—</div>
+            </div>
+            <div class="timezone-item">
+              <div style="font-size:0.65rem;color:var(--mist);letter-spacing:0.05em">London</div>
+              <div id="tz-ldn" style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--pearl)">—</div>
+            </div>
+            <div class="timezone-item">
+              <div style="font-size:0.65rem;color:var(--mist);letter-spacing:0.05em">Dubai</div>
+              <div id="tz-dxb" style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--pearl)">—</div>
+            </div>
+            <div class="timezone-item">
+              <div style="font-size:0.65rem;color:var(--mist);letter-spacing:0.05em">Singapore</div>
+              <div id="tz-sgp" style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--pearl)">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hr-gold" style="height:1px; background:var(--gold); opacity:0.1"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:2rem;flex-wrap:wrap;gap:1rem">
+        <div style="font-size:0.68rem;color:var(--mist);letter-spacing:0.08em">© 2025 Apex Horizon Expeditions. All rights reserved.</div>
+        <div style="display:flex;gap:2rem">
+          <span style="font-size:0.65rem;color:var(--mist);cursor:pointer">Privacy Policy</span>
+          <span style="font-size:0.65rem;color:var(--mist);cursor:pointer">Terms of Engagement</span>
+          <span style="font-size:0.65rem;color:var(--mist);cursor:pointer">Security</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     VIEW: EXPEDITIONS
+═══════════════════════════════════════════════════ -->
+<div class="view" id="view-expeditions">
+
+  <!-- 1. HERO -->
+  <section class="parallax-hero" style="height:80vh">
+    <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1920&auto=format&fit=crop')"></div>
+    <div class="hero-overlay"></div>
+    <div class="container" style="position:relative;z-index:2">
+      <div class="label fade-reveal" style="margin-bottom:1rem">Our Expeditions</div>
+      <div class="display-xl fade-reveal fade-delay-1" style="max-width:700px">Where Earth<br/>Reveals Itself</div>
+      <p class="body-refined fade-reveal fade-delay-2" style="max-width:460px;margin-top:1.5rem">From sub-zero to equatorial. Every terrain mastered. Every experience private.</p>
+    </div>
+  </section>
+
+  <!-- 2. TERRAIN CATEGORIES -->
+  <section class="section-pad" style="background:var(--void)">
+    <div class="container">
+      <div class="label fade-reveal" style="text-align:center;margin-bottom:2.5rem">Terrain Categories</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem">
+        <div class="img-zoom fade-reveal" style="position:relative;height:340px;cursor:pointer">
+          <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=600&auto=format&fit=crop" alt="Ice" class="img-moody"/>
+          <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,10,13,0.8),transparent 50%)"></div>
+          <div style="position:absolute;bottom:1.5rem;left:1.5rem">
+            <div class="label" style="opacity:0.6;font-size:0.55rem">Terrain</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--pearl)">Ice</div>
+          </div>
+        </div>
+        <div class="img-zoom fade-reveal fade-delay-1" style="position:relative;height:340px;cursor:pointer;margin-top:2rem">
+          <img src="https://images.unsplash.com/photo-1499678329028-101435549a4e?q=80&w=600&auto=format&fit=crop" alt="Ocean" class="img-moody"/>
+          <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,10,13,0.8),transparent 50%)"></div>
+          <div style="position:absolute;bottom:1.5rem;left:1.5rem">
+            <div class="label" style="opacity:0.6;font-size:0.55rem">Terrain</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--pearl)">Ocean</div>
+          </div>
+        </div>
+        <div class="img-zoom fade-reveal fade-delay-2" style="position:relative;height:340px;cursor:pointer">
+          <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?q=80&w=600&auto=format&fit=crop" alt="Sand" class="img-moody"/>
+          <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,10,13,0.8),transparent 50%)"></div>
+          <div style="position:absolute;bottom:1.5rem;left:1.5rem">
+            <div class="label" style="opacity:0.6;font-size:0.55rem">Terrain</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--pearl)">Sand</div>
+          </div>
+        </div>
+        <div class="img-zoom fade-reveal fade-delay-3" style="position:relative;height:340px;cursor:pointer;margin-top:2rem">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=600&auto=format&fit=crop" alt="Altitude" class="img-moody"/>
+          <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,10,13,0.8),transparent 50%)"></div>
+          <div style="position:absolute;bottom:1.5rem;left:1.5rem">
+            <div class="label" style="opacity:0.6;font-size:0.55rem">Terrain</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--pearl)">Altitude</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. HORIZONTAL SCROLL GALLERY -->
+  <section class="section-pad-sm" style="background:var(--obsidian)">
+    <div style="margin-bottom:2rem;padding:0 2.5rem">
+      <div class="label fade-reveal">Gallery of Exclusivity</div>
+      <div class="gold-line fade-reveal fade-delay-1"></div>
+    </div>
+    <div class="h-scroll-wrapper fade-reveal">
+      <div class="h-scroll-item" style="width:380px;height:500px;position:relative">
+        <div class="img-zoom" style="height:100%">
+          <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=700&auto=format&fit=crop" alt="Forest" class="img-moody"/>
+        </div>
+        <div style="position:absolute;bottom:1.5rem;left:1.5rem"><div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--pearl)">Amazon Silence</div><div class="label" style="opacity:0.5;font-size:0.55rem">Brazil · Private Lodge</div></div>
+      </div>
+      <div class="h-scroll-item" style="width:260px;height:500px;position:relative;margin-top:2rem">
+        <div class="img-zoom" style="height:100%">
+          <img src="https://images.unsplash.com/photo-1682686581498-5e85c7228119?q=80&w=500&auto=format&fit=crop" alt="Desert" class="img-moody"/>
+        </div>
+        <div style="position:absolute;bottom:1.5rem;left:1.5rem"><div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--pearl)">Empty Quarter</div><div class="label" style="opacity:0.5;font-size:0.55rem">Saudi Arabia · Dune Camp</div></div>
+      </div>
+      <div class="h-scroll-item" style="width:420px;height:500px;position:relative">
+        <div class="img-zoom" style="height:100%">
+          <img src="https://images.unsplash.com/photo-1467173572719-f14b9fb86e5f?q=80&w=700&auto=format&fit=crop" alt="Iceland" class="img-moody"/>
+        </div>
+        <div style="position:absolute;bottom:1.5rem;left:1.5rem"><div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--pearl)">Northern Lights</div><div class="label" style="opacity:0.5;font-size:0.55rem">Iceland · Glass Cabin</div></div>
+      </div>
+      <div class="h-scroll-item" style="width:300px;height:500px;position:relative;margin-top:1.5rem">
+        <div class="img-zoom" style="height:100%">
+          <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=600&auto=format&fit=crop" alt="Ocean" class="img-moody"/>
+        </div>
+        <div style="position:absolute;bottom:1.5rem;left:1.5rem"><div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--pearl)">Deep Blue</div><div class="label" style="opacity:0.5;font-size:0.55rem">Pacific · Submarine Charter</div></div>
+      </div>
+      <div class="h-scroll-item" style="width:360px;height:500px;position:relative">
+        <div class="img-zoom" style="height:100%">
+          <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?q=80&w=700&auto=format&fit=crop" alt="Arctic Beach" class="img-moody"/>
+        </div>
+        <div style="position:absolute;bottom:1.5rem;left:1.5rem"><div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--pearl)">Arctic Coast</div><div class="label" style="opacity:0.5;font-size:0.55rem">Norway · Private Fjord</div></div>
+      </div>
+      <div class="h-scroll-item" style="width:300px;height:500px;position:relative;margin-top:2.5rem">
+        <div class="img-zoom" style="height:100%">
+          <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?q=80&w=600&auto=format&fit=crop" alt="Mountains" class="img-moody"/>
+        </div>
+        <div style="position:absolute;bottom:1.5rem;left:1.5rem"><div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--pearl)">High Patagonia</div><div class="label" style="opacity:0.5;font-size:0.55rem">Chile · Exclusive Estancia</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. EXCLUSIVITY LEVELS -->
+  <section class="section-pad" style="background:var(--carbon)">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:3.5rem">
+        <div class="label fade-reveal">Exclusivity Framework</div>
+        <div class="gold-line gold-line-center fade-reveal fade-delay-1"></div>
+        <div class="display-md fade-reveal fade-delay-2" style="margin-top:0.5rem">Three Tiers of Access</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem">
+        <div class="fade-reveal" style="padding:3rem 2rem;border:1px solid rgba(255,255,255,0.06);position:relative;overflow:hidden">
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--mist),transparent)"></div>
+          <div class="label" style="opacity:0.5;margin-bottom:1rem">Tier III</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--silver);margin-bottom:1.5rem">Curated</div>
+          <p style="font-size:0.82rem;color:var(--mist);line-height:1.8;margin-bottom:1.5rem">Our entry-level extraordinary. Privately guided journeys to iconic destinations with access unavailable to the public.</p>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--mist)">From $28,000</div>
+        </div>
+        <div class="fade-reveal fade-delay-1" style="padding:3rem 2rem;border:1px solid rgba(201,169,110,0.2);position:relative;overflow:hidden;background:rgba(201,169,110,0.03)">
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent)"></div>
+          <div class="label" style="margin-bottom:1rem">Tier II</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold);margin-bottom:1.5rem">Exclusive</div>
+          <p style="font-size:0.82rem;color:var(--mist);line-height:1.8;margin-bottom:1.5rem">Private access to restricted or rarely-visited locations. Dedicated security, private aviation, and bespoke gastronomy.</p>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold)">From $95,000</div>
+        </div>
+        <div class="fade-reveal fade-delay-2" style="padding:3rem 2rem;border:1px solid rgba(255,255,255,0.04);position:relative;overflow:hidden">
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--pearl),transparent)"></div>
+          <div class="label" style="opacity:0.6;margin-bottom:1rem;color:var(--pearl)">Tier I</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--pearl);margin-bottom:1.5rem">Extreme</div>
+          <p style="font-size:0.82rem;color:var(--mist);line-height:1.8;margin-bottom:1.5rem">No itinerary exists until your inquiry. Access to classified, off-map experiences. Full security detail. No media.</p>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--pearl)">Undisclosed</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SAMPLE 14-DAY ITINERARY -->
+  <section class="section-pad" style="background:var(--void)">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 2fr;gap:6rem;align-items:start">
+        <div style="position:sticky;top:6rem">
+          <div class="label fade-reveal" style="margin-bottom:1rem">Sample Itinerary</div>
+          <div class="gold-line fade-reveal fade-delay-1"></div>
+          <div class="display-md fade-reveal fade-delay-2" style="margin-top:0.8rem;margin-bottom:1.5rem">Antarctica:<br/>14 Days</div>
+          <p class="body-refined fade-reveal fade-delay-3" style="font-size:0.9rem;margin-bottom:2rem">White Silence Expedition. A private narrative through the last wilderness.</p>
+          <div class="btn-ghost fade-reveal" onclick="navigate('concierge')" style="font-size:0.6rem">Request This Dossier →</div>
+        </div>
+        <div>
+          <div id="itinerary-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PHOTO GRID -->
+  <section class="section-pad" style="background:var(--obsidian)">
+    <div class="container-wide">
+      <div style="padding:0 2.5rem;margin-bottom:2.5rem;text-align:center">
+        <div class="label fade-reveal">In Frame</div>
+        <div class="display-md fade-reveal fade-delay-1" style="margin-top:0.5rem">High Resolution</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding:0 2.5rem">
+        <div class="img-zoom fade-reveal" style="height:360px"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=700&auto=format&fit=crop" alt="Villa" class="img-moody"/></div>
+        <div class="img-zoom fade-reveal fade-delay-1" style="height:360px;margin-top:2.5rem"><img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?q=80&w=700&auto=format&fit=crop" alt="Japan" class="img-moody"/></div>
+        <div class="img-zoom fade-reveal fade-delay-2" style="height:360px"><img src="https://images.unsplash.com/photo-1549180030-48bf079fb38a?q=80&w=700&auto=format&fit=crop" alt="Snow Mountain" class="img-moody"/></div>
+        <div class="img-zoom fade-reveal fade-delay-1" style="height:280px"><img src="https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?q=80&w=700&auto=format&fit=crop" alt="Aerial View" class="img-moody"/></div>
+        <div class="img-zoom fade-reveal fade-delay-2" style="height:280px;margin-top:-2rem"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=700&auto=format&fit=crop" alt="Alps" class="img-moody"/></div>
+        <div class="img-zoom fade-reveal fade-delay-3" style="height:280px"><img src="https://images.unsplash.com/photo-1498429152472-9a433d9ddf3b?q=80&w=700&auto=format&fit=crop" alt="Tropical" class="img-moody"/></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CLIMATE/SEASON GUIDE -->
+  <section class="section-pad" style="background:var(--carbon)">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:3rem">
+        <div class="label fade-reveal">Seasonal Intelligence</div>
+        <div class="display-md fade-reveal fade-delay-1" style="margin-top:0.5rem">When to Go, Where</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem">
+        <div class="fade-reveal" style="padding:2rem;background:var(--graphite)">
+          <div style="font-size:1.8rem;margin-bottom:0.8rem">❄️</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--pearl);margin-bottom:0.6rem">Dec — Feb</div>
+          <div class="label" style="opacity:0.5;margin-bottom:0.8rem;font-size:0.55rem">Antarctic Summer</div>
+          <p style="font-size:0.78rem;color:var(--mist);line-height:1.7">Polar daylight 20+ hours. Ice shelf access. Penguin colonies active. The only season for the deep south.</p>
+        </div>
+        <div class="fade-reveal fade-delay-1" style="padding:2rem;background:var(--graphite)">
+          <div style="font-size:1.8rem;margin-bottom:0.8rem">🌸</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--pearl);margin-bottom:0.6rem">Mar — May</div>
+          <div class="label" style="opacity:0.5;margin-bottom:0.8rem;font-size:0.55rem">Japan Highlands</div>
+          <p style="font-size:0.78rem;color:var(--mist);line-height:1.7">Cherry blossom season at private ryokans. Japan Alps accessible. Private tea ceremony access.</p>
+        </div>
+        <div class="fade-reveal fade-delay-2" style="padding:2rem;background:var(--graphite)">
+          <div style="font-size:1.8rem;margin-bottom:0.8rem">☀️</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--pearl);margin-bottom:0.6rem">Jun — Aug</div>
+          <div class="label" style="opacity:0.5;margin-bottom:0.8rem;font-size:0.55rem">Arctic Midnight Sun</div>
+          <p style="font-size:0.78rem;color:var(--mist);line-height:1.7">Midnight sun kayaking. Svalbard glacier hikes. Greenland ice sheet expeditions. White nights over fjords.</p>
+        </div>
+        <div class="fade-reveal fade-delay-3" style="padding:2rem;background:var(--graphite)">
+          <div style="font-size:1.8rem;margin-bottom:0.8rem">🍂</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--pearl);margin-bottom:0.6rem">Sep — Nov</div>
+          <div class="label" style="opacity:0.5;margin-bottom:0.8rem;font-size:0.55rem">Sahara & Patagonia</div>
+          <p style="font-size:0.78rem;color:var(--mist);line-height:1.7">Desert nights at perfect temperature. Patagonian winds calm. Ideal for stargazing camps and helicopter tours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. REQUEST DOSSIER CTA -->
+  <section style="position:relative;height:400px;overflow:hidden">
+    <img src="https://images.unsplash.com/photo-1532274402911-5a369e4c4bb5?q=80&w=1600&auto=format&fit=crop" alt="Luxury Resort" style="width:100%;height:100%;object-fit:cover;filter:brightness(0.3)"/>
+    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center">
+      <div class="fade-reveal">
+        <div class="label" style="margin-bottom:1rem">By Invitation or Inquiry</div>
+        <div class="display-lg" style="margin-bottom:2rem;color:var(--pearl)">Begin Your Dossier</div>
+        <div class="btn-gold" onclick="navigate('concierge')">Request Now →</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     VIEW: PRIVATE JET
+═══════════════════════════════════════════════════ -->
+<div class="view" id="view-jet">
+
+  <!-- 1. HERO -->
+  <section class="parallax-hero" style="height:80vh">
+    <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1540962351504-03099e0a754b?q=80&w=1920&auto=format&fit=crop')"></div>
+    <div class="hero-overlay"></div>
+    <div class="container" style="position:relative;z-index:2">
+      <div class="label fade-reveal" style="margin-bottom:1rem">Private Aviation</div>
+      <div class="display-xl fade-reveal fade-delay-1" style="max-width:650px">Above<br/><em style="color:var(--gold)">Everything</em></div>
+      <p class="body-refined fade-reveal fade-delay-2" style="max-width:460px;margin-top:1.5rem">Your journey begins the moment you decide. Our fleet departs on your timeline, not an airline's.</p>
+    </div>
+  </section>
+
+  <!-- 2. FLEET SHOWCASE SLIDER -->
+  <section class="section-pad" style="background:var(--void)">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:3rem">
+        <div class="label fade-reveal">Our Fleet</div>
+        <div class="gold-line gold-line-center fade-reveal fade-delay-1"></div>
+        <div class="display-md fade-reveal fade-delay-2" style="margin-top:0.5rem">Three Vessels. One Standard.</div>
+      </div>
+      <!-- Fleet Tabs -->
+      <div style="display:flex;gap:2rem;justify-content:center;margin-bottom:2.5rem;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:1.5rem" class="fade-reveal">
+        <button class="fleet-tab active" data-jet="0" onclick="switchFleet(0)" style="background:none;border:none;font-family:'Raleway',sans-serif;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);cursor:pointer;padding:0 0 0.5rem;border-bottom:1px solid var(--gold)">Gulfstream G700</button>
+        <button class="fleet-tab" data-jet="1" onclick="switchFleet(1)" style="background:none;border:none;font-family:'Raleway',sans-serif;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--mist);cursor:pointer;padding:0 0 0.5rem">Bombardier 7500</button>
+        <button class="fleet-tab" data-jet="2" onclick="switchFleet(2)" style="background:none;border:none;font-family:'Raleway',sans-serif;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--mist);cursor:pointer;padding:0 0 0.5rem">Embraer Lineage</button>
+      </div>
+      <!-- Fleet Slide 0 -->
+      <div class="fleet-slide active" style="grid-template-columns:1fr 1fr;gap:4rem;align-items:center" id="fleet-0">
+        <div class="img-zoom" style="height:380px">
+          <img src="https://images.unsplash.com/photo-1436891620584-47fd0e565afb?q=80&w=800&auto=format&fit=crop" alt="Gulfstream" class="img-moody"/>
+        </div>
+        <div>
+          <div class="display-sm" style="color:var(--pearl);margin-bottom:0.8rem">Gulfstream G700</div>
+          <div class="gold-line" style="margin-bottom:1.5rem"></div>
+          <p class="body-refined" style="font-size:0.9rem;margin-bottom:2rem">The pinnacle of ultra-long-range aviation. 7,500 nautical mile range. 19 passengers. Four separate living areas. Full lie-flat beds. Shower suite. Available with our master chef onboard.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+            <div class="stat-card"><div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold)">7,500</div><div class="label" style="opacity:0.5;font-size:0.55rem">Nautical Miles</div></div>
+            <div class="stat-card"><div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold)">Mach 0.925</div><div class="label" style="opacity:0.5;font-size:0.55rem">Max Speed</div></div>
+            <div class="stat-card"><div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold)">19</div><div class="label" style="opacity:0.5;font-size:0.55rem">Passengers</div></div>
+            <div class="stat-card"><div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold)">4</div><div class="label" style="opacity:0.5;font-size:0.55rem">Living Areas</div></div>
+          </div>
+        </div>
+      </div>
+      <!-- Fleet Slide 1 -->
+      <div class="fleet-slide" style="grid-template-columns:1fr 1fr;gap:4rem;align-items:center" id="fleet-1">
+        <div class="img-zoom" style="height:380px">
+          <img src="https://images.unsplash.com/photo-1474302770737-173ee21bab63?q=80&w=800&auto=format&fit=crop" alt="Bombardier" class="img-moody"/>
+        </div>
+        <div>
+          <div class="display-sm" style="color:var(--pearl);margin-bottom:0.8rem">Bombardier 7500</div>
+          <div class="gold-line" style="margin-bottom:1.5rem"></div>
+          <p class="body-refined" style="font-size:0.9rem;margin-bottom:2rem">True non-stop capability between New York and Tokyo. Custom cabin designed by a Paris-based interior architect. Private stateroom with panoramic windows. Fine wine cellar at altitude.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+            <div class="stat-card"><div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold)">7,700</div><div class="label" style="opacity:0.5;font-size:0.55rem">Nautical Miles</div></div>
+            <div class="stat-card"><div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold)">Mach 0.91</div><div class="label" style="opacity:0.5;font-size:0.55rem">Cruise Speed</div></div>
+          </div>
+        </div>
+      </div>
+      <!-- Fleet Slide 2 -->
+      <div class="fleet-slide" style="grid-template-columns:1fr 1fr;gap:4rem;align-items:center" id="fleet-2">
+        <div class="img-zoom" style="height:380px">
+          <img src="https://images.unsplash.com/photo-1554130838-68b4f0b18f38?q=80&w=800&auto=format&fit=crop" alt="Embraer" class="img-moody"/>
+        </div>
+        <div>
+          <div class="display-sm" style="color:var(--pearl);margin-bottom:0.8rem">Embraer Lineage 1000E</div>
+          <div class="gold-line" style="margin-bottom:1.5rem"></div>
+          <p class="body-refined" style="font-size:0.9rem;margin-bottom:2rem">The flying private residence. Converted from the Embraer 190 commercial aircraft. Six separate rooms — including a master bedroom, dining room, and formal office. For those who travel in complete autonomy.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+            <div class="stat-card"><div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold)">4,600</div><div class="label" style="opacity:0.5;font-size:0.55rem">Nautical Miles</div></div>
+            <div class="stat-card"><div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold)">19</div><div class="label" style="opacity:0.5;font-size:0.55rem">Max Passengers</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. IN-FLIGHT IMAGERY -->
+  <section class="section-pad-sm" style="background:var(--obsidian)">
+    <div class="container-wide">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:0 2.5rem">
+        <div class="img-zoom fade-reveal" style="height:280px"><img src="https://images.unsplash.com/photo-1578898887932-dce23a595ad4?q=80&w=600&auto=format&fit=crop" alt="Jet Interior" class="img-moody"/></div>
+        <div class="img-zoom fade-reveal fade-delay-1" style="height:280px;margin-top:1.5rem"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=600&auto=format&fit=crop" alt="Fine Dining" class="img-moody"/></div>
+        <div class="img-zoom fade-reveal fade-delay-2" style="height:280px"><img src="https://images.unsplash.com/photo-1512100356356-de1b84283e18?q=80&w=600&auto=format&fit=crop" alt="Champagne" class="img-moody"/></div>
+        <div class="img-zoom fade-reveal fade-delay-3" style="height:280px;margin-top:1.5rem"><img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=600&auto=format&fit=crop" alt="City Night" class="img-moody"/></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. IN-FLIGHT AMENITIES -->
+  <section class="section-pad" style="background:var(--carbon)">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:3rem">
+        <div class="label fade-reveal">Amenities</div>
+        <div class="display-md fade-reveal fade-delay-1" style="margin-top:0.5rem">At 51,000 Feet</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem">
+        <div class="fade-reveal" style="display:flex;gap:1.2rem;padding:1.5rem;background:var(--graphite)">
+          <div style="color:var(--gold);font-size:1.4rem;flex-shrink:0">🍽️</div>
+          <div><div style="font-size:0.85rem;color:var(--pearl);margin-bottom:0.4rem;font-weight:500">Private Chef</div><div style="font-size:0.78rem;color:var(--mist);line-height:1.6">Michelin-starred cuisine crafted en route. Custom menus, dietary accommodations, and curated wine pairings.</div></div>
+        </div>
+        <div class="fade-reveal fade-delay-1" style="display:flex;gap:1.2rem;padding:1.5rem;background:var(--graphite)">
+          <div style="color:var(--gold);font-size:1.4rem;flex-shrink:0">🛁</div>
+          <div><div style="font-size:0.85rem;color:var(--pearl);margin-bottom:0.4rem;font-weight:500">Shower Suite</div><div style="font-size:0.78rem;color:var(--mist);line-height:1.6">Rainfall shower with Aesop amenities. Steam function available on G700 and Lineage. Heated marble floor.</div></div>
+        </div>
+        <div class="fade-reveal fade-delay-2" style="display:flex;gap:1.2rem;padding:1.5rem;background:var(--graphite)">
+          <div style="color:var(--gold);font-size:1.4rem;flex-shrink:0">🛏️</div>
+          <div><div style="font-size:0.85rem;color:var(--pearl);margin-bottom:0.4rem;font-weight:500">Lie-Flat Beds</div><div style="font-size:0.78rem;color:var(--mist);line-height:1.6">Full king-size beds with Frette linen. Blackout blinds. Noise-cancelling sleep zone. Turndown service.</div></div>
+        </div>
+        <div class="fade-reveal" style="display:flex;gap:1.2rem;padding:1.5rem;background:var(--graphite)">
+          <div style="color:var(--gold);font-size:1.4rem;flex-shrink:0">🔒</div>
+          <div><div style="font-size:0.85rem;color:var(--pearl);margin-bottom:0.4rem;font-weight:500">Secure Comms</div><div style="font-size:0.78rem;color:var(--mist);line-height:1.6">Encrypted satellite communications. Dedicated cabin wifi. Private conference capability. NDA crew standard.</div></div>
+        </div>
+        <div class="fade-reveal fade-delay-1" style="display:flex;gap:1.2rem;padding:1.5rem;background:var(--graphite)">
+          <div style="color:var(--gold);font-size:1.4rem;flex-shrink:0">🍷</div>
+          <div><div style="font-size:0.85rem;color:var(--pearl);margin-bottom:0.4rem;font-weight:500">Cellar at Altitude</div><div style="font-size:0.78rem;color:var(--mist);line-height:1.6">500+ bottle climate-controlled cabin cellar. Sommelier available on request. Vintage champagne pre-loaded.</div></div>
+        </div>
+        <div class="fade-reveal fade-delay-2" style="display:flex;gap:1.2rem;padding:1.5rem;background:var(--graphite)">
+          <div style="color:var(--gold);font-size:1.4rem;flex-shrink:0">🚁</div>
+          <div><div style="font-size:0.85rem;color:var(--pearl);margin-bottom:0.4rem;font-weight:500">Helicopter Transfer</div><div style="font-size:0.78rem;color:var(--mist);line-height:1.6">Private helicopter coordination at every destination. Bypass commercial terminals entirely. Apron to destination.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CARBON OFFSET + EMPTY LEG -->
+  <section class="section-pad" style="background:var(--void)">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6rem">
+        <div class="fade-reveal">
+          <div class="label" style="margin-bottom:1rem">Responsibility</div>
+          <div class="gold-line" style="margin-bottom:1.5rem"></div>
+          <div class="display-sm" style="color:var(--pearl);margin-bottom:1.2rem">Carbon Neutrality Commitment</div>
+          <p class="body-refined" style="font-size:0.9rem;margin-bottom:1.5rem">We offset 200% of all flight emissions through verified reforestation and direct-air-capture projects. Partners include Gold Standard and Verra-certified programs. Every flight plants trees.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem">
+            <div class="stat-card"><div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold)">200%</div><div class="label" style="opacity:0.5;font-size:0.55rem">Offset Target</div></div>
+            <div class="stat-card"><div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold)">42,000</div><div class="label" style="opacity:0.5;font-size:0.55rem">Trees Planted</div></div>
+          </div>
+        </div>
+        <div class="fade-reveal fade-delay-1">
+          <div class="label" style="margin-bottom:1rem;color:var(--gold)">Exclusive Access</div>
+          <div class="gold-line" style="margin-bottom:1.5rem"></div>
+          <div class="display-sm" style="color:var(--pearl);margin-bottom:1.2rem">Empty Leg Opportunities</div>
+          <p class="body-refined" style="font-size:0.9rem;margin-bottom:1.5rem">Our fleet repositions constantly. These rare empty-leg flights are made available to select clients at significantly reduced rates — sometimes at 24 hours notice.</p>
+          <div style="border:1px solid rgba(201,169,110,0.2);padding:1.5rem;background:rgba(201,169,110,0.03)">
+            <div class="label" style="margin-bottom:0.8rem;font-size:0.55rem">Current Availability</div>
+            <div style="display:flex;flex-direction:column;gap:0.8rem">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;padding-bottom:0.8rem;border-bottom:1px solid rgba(255,255,255,0.05)">
+                <div><div style="color:var(--pearl)">LHR → JFK</div><div style="color:var(--mist);font-size:0.72rem">G700 · 48h notice</div></div>
+                <div class="btn-ghost" style="padding:0.4rem 0.8rem;font-size:0.58rem" onclick="navigate('concierge')">Inquire</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;padding-bottom:0.8rem;border-bottom:1px solid rgba(255,255,255,0.05)">
+                <div><div style="color:var(--pearl)">DXB → SIN</div><div style="color:var(--mist);font-size:0.72rem">Bombardier · 3 days</div></div>
+                <div class="btn-ghost" style="padding:0.4rem 0.8rem;font-size:0.58rem" onclick="navigate('concierge')">Inquire</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.8rem">
+                <div><div style="color:var(--pearl)">NRT → LAX</div><div style="color:var(--mist);font-size:0.72rem">Lineage · 5 days</div></div>
+                <div class="btn-ghost" style="padding:0.4rem 0.8rem;font-size:0.58rem" onclick="navigate('concierge')">Inquire</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. DEDICATED CREW -->
+  <section class="section-pad" style="background:var(--obsidian)">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:3.5rem">
+        <div class="label fade-reveal">Your Crew</div>
+        <div class="display-md fade-reveal fade-delay-1" style="margin-top:0.5rem">Selected, Not Assigned</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2rem">
+        <div class="fade-reveal" style="text-align:center;padding:2rem">
+          <div style="width:90px;height:90px;border-radius:50%;overflow:hidden;margin:0 auto 1.2rem;border:1px solid rgba(201,169,110,0.2)">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=200&auto=format&fit=crop" alt="Captain" style="width:100%;height:100%;object-fit:cover"/>
+          </div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--pearl);margin-bottom:0.3rem">Capt. J. Haversham</div>
+          <div class="label" style="opacity:0.5;font-size:0.55rem;margin-bottom:0.8rem">Senior Commander · 24,000 hrs</div>
+          <p style="font-size:0.78rem;color:var(--mist);line-height:1.6">Former RAF. Type-rated on G700, Global 7500. Specialized in remote airfield operations — Antarctica, Greenland, Svalbard.</p>
+        </div>
+        <div class="fade-reveal fade-delay-1" style="text-align:center;padding:2rem">
+          <div style="width:90px;height:90px;border-radius:50%;overflow:hidden;margin:0 auto 1.2rem;border:1px solid rgba(201,169,110,0.2)">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=200&auto=format&fit=crop" alt="Purser" style="width:100%;height:100%;object-fit:cover"/>
+          </div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--pearl);margin-bottom:0.3rem">S. Beaumont</div>
+          <div class="label" style="opacity:0.5;font-size:0.55rem;margin-bottom:0.8rem">Chief Purser · 15 Years</div>
+          <p style="font-size:0.78rem;color:var(--mist);line-height:1.6">Trained at L'École Hôtelière de Lausanne. Former Four Seasons butler. Memorizes client preferences across 400+ flights.</p>
+        </div>
+        <div class="fade-reveal fade-delay-2" style="text-align:center;padding:2rem">
+          <div style="width:90px;height:90px;border-radius:50%;overflow:hidden;margin:0 auto 1.2rem;border:1px solid rgba(201,169,110,0.2)">
+            <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?q=80&w=200&auto=format&fit=crop" alt="Chef" style="width:100%;height:100%;object-fit:cover"/>
+          </div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--pearl);margin-bottom:0.3rem">Chef A. Moreau</div>
+          <div class="label" style="opacity:0.5;font-size:0.55rem;margin-bottom:0.8rem">Executive Chef · 2 Michelin Stars</div>
+          <p style="font-size:0.78rem;color:var(--mist);line-height:1.6">Former Chef de Cuisine at Le Bernardin. Adapts his 3-star techniques to galley cuisine. Available exclusively for G700 bookings.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. JET INQUIRY FORM -->
+  <section class="section-pad" style="background:var(--carbon)">
+    <div class="container">
+      <div style="max-width:600px;margin:0 auto">
+        <div style="text-align:center;margin-bottom:3rem">
+          <div class="label fade-reveal">Aviation Inquiry</div>
+          <div class="display-md fade-reveal fade-delay-1" style="margin-top:0.5rem">Request a Quote</div>
+        </div>
+        <div class="fade-reveal" style="display:flex;flex-direction:column;gap:2rem">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem">
+            <div><div class="form-label">Departure Airport</div><input class="form-field" placeholder="e.g. KTEB — Teterboro"/></div>
+            <div><div class="form-label">Destination</div><input class="form-field" placeholder="e.g. LFPB — Le Bourget"/></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem">
+            <div><div class="form-label">Travel Date</div><input type="date" class="form-field form-select" style="color:var(--mist)"/></div>
+            <div><div class="form-label">Passengers</div><select class="form-field form-select"><option style="background:var(--carbon)" value="">Select…</option><option style="background:var(--carbon)">1–4</option><option style="background:var(--carbon)">5–10</option><option style="background:var(--carbon)">11–19</option></select></div>
+          </div>
+          <div><div class="form-label">Special Requirements</div><textarea class="form-field" rows="3" placeholder="Chef, ground transport, security, dietary needs…" style="resize:none"></textarea></div>
+          <div><div class="form-label">Your Contact</div><input class="form-field" placeholder="Preferred email or phone"/></div>
+          <div class="btn-gold" style="text-align:center;justify-content:center" onclick="submitJetForm()">Submit Aviation Inquiry →</div>
+          <p style="font-size:0.68rem;color:var(--mist);text-align:center;line-height:1.7">All inquiries are received by our aviation team within 4 hours. NDA available on request. All information held in strict confidence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
+  <section class="section-pad" style="background:var(--void)">
+    <div class="container">
+      <div style="max-width:700px;margin:0 auto">
+        <div style="text-align:center;margin-bottom:3rem">
+          <div class="label fade-reveal">Aviation FAQ</div>
+          <div class="display-sm fade-reveal fade-delay-1" style="margin-top:0.5rem">Common Questions</div>
+        </div>
+        <div id="jet-faq" class="fade-reveal"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     VIEW: CONCIERGE (INQUIRY FORM)
+═══════════════════════════════════════════════════ -->
+<div class="view" id="view-concierge">
+
+  <div style="min-height:100vh;background:var(--obsidian);display:grid;grid-template-columns:1fr 1fr">
+
+    <!-- Left Panel: Image -->
+    <div style="position:sticky;top:0;height:100vh;overflow:hidden">
+      <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1200&auto=format&fit=crop" alt="Concierge" style="width:100%;height:100%;object-fit:cover;filter:brightness(0.4)"/>
+      <div style="position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(8,10,13,0.4))"></div>
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:4rem">
+        <div class="label" style="margin-bottom:0.8rem;opacity:0.6">Private Concierge</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:var(--pearl);line-height:1.2;margin-bottom:1.2rem">Your Vision.<br/>Our Architecture.</div>
+        <p style="font-size:0.82rem;color:var(--mist);line-height:1.8;max-width:380px">Every inquiry is received by a human expedition architect — never an algorithm. Your dossier will be prepared and returned within 48 hours.</p>
+        <div style="margin-top:2rem;display:flex;align-items:center;gap:0.8rem">
+          <div style="width:6px;height:6px;border-radius:50%;background:#22c55e"></div>
+          <span style="font-size:0.68rem;color:var(--silver);letter-spacing:0.1em">By Invitation or Inquiry Only</span>
+        </div>
+        <!-- Concierge images mosaic -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-top:2rem;opacity:0.6">
+          <img src="https://images.unsplash.com/photo-1439130490301-25e322d88054?q=80&w=300&auto=format&fit=crop" style="height:80px;width:100%;object-fit:cover"/>
+          <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=300&auto=format&fit=crop" style="height:80px;width:100%;object-fit:cover"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel: Form -->
+    <div style="overflow-y:auto;padding:5rem 4rem;background:var(--void)" id="concierge-scroll">
+
+      <!-- Step Indicators -->
+      <div style="display:flex;gap:0.8rem;margin-bottom:3rem" id="step-indicators">
+        <div class="step-dot active" data-step="0"></div>
+        <div class="step-dot" data-step="1"></div>
+        <div class="step-dot" data-step="2"></div>
+        <div class="step-dot" data-step="3"></div>
+      </div>
+
+      <!-- Step 0: Destinations -->
+      <div id="concierge-step-0">
+        <div class="label" style="margin-bottom:0.8rem">Step 1 of 4</div>
+        <div class="display-md" style="margin-bottom:0.5rem;color:var(--pearl)">Destinations of Interest</div>
+        <p class="body-refined" style="font-size:0.88rem;margin-bottom:2.5rem">Select all that speak to you. You may add custom regions below.</p>
+        <div id="destination-pills" style="display:flex;flex-wrap:wrap;gap:0.8rem;margin-bottom:2rem"></div>
+        <div style="margin-bottom:1.5rem">
+          <div class="form-label">Specific destination or vision</div>
+          <input class="form-field" id="dest-custom" placeholder="e.g. 'A monastery in Bhutan, unreachable by road…'"/>
+        </div>
+        <div style="margin-bottom:2.5rem">
+          <div class="form-label">Approximate travel window</div>
+          <select class="form-field form-select" id="dest-window">
+            <option style="background:var(--carbon)" value="">Select timeframe</option>
+            <option style="background:var(--carbon)">Within 1 month</option>
+            <option style="background:var(--carbon)">1–3 months</option>
+            <option style="background:var(--carbon)">3–6 months</option>
+            <option style="background:var(--carbon)">6–12 months</option>
+            <option style="background:var(--carbon)">Open / Flexible</option>
+          </select>
+        </div>
+        <div class="btn-gold" onclick="nextStep()" style="display:inline-flex">Next: Travel Style →</div>
+      </div>
+
+      <!-- Step 1: Travel Style -->
+      <div id="concierge-step-1" style="display:none">
+        <div class="label" style="margin-bottom:0.8rem">Step 2 of 4</div>
+        <div class="display-md" style="margin-bottom:0.5rem;color:var(--pearl)">Travel Style</div>
+        <p class="body-refined" style="font-size:0.88rem;margin-bottom:2.5rem">Help us understand how you experience the world.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:2rem">
+          <div>
+            <div class="form-label">Group size</div>
+            <select class="form-field form-select" id="group-size">
+              <option style="background:var(--carbon)" value="">Select…</option>
+              <option style="background:var(--carbon)">Solo traveler</option>
+              <option style="background:var(--carbon)">Couple (2)</option>
+              <option style="background:var(--carbon)">Small group (3–8)</option>
+              <option style="background:var(--carbon)">Family (with children)</option>
+              <option style="background:var(--carbon)">Private party (9–20)</option>
+              <option style="background:var(--carbon)">Corporate group (20+)</option>
+            </select>
+          </div>
+          <div>
+            <div class="form-label">Duration preference</div>
+            <select class="form-field form-select" id="trip-duration">
+              <option style="background:var(--carbon)" value="">Select…</option>
+              <option style="background:var(--carbon)">Long weekend (3–4 days)</option>
+              <option style="background:var(--carbon)">One week</option>
+              <option style="background:var(--carbon)">10–14 days</option>
+              <option style="background:var(--carbon)">3–4 weeks</option>
+              <option style="background:var(--carbon)">Open-ended</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-bottom:2rem">
+          <div class="form-label" style="margin-bottom:1rem">Experience preferences</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.8rem" id="style-checkboxes"></div>
+        </div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <div class="btn-ghost" onclick="prevStep()" style="font-size:0.6rem">← Back</div>
+          <div class="btn-gold" onclick="nextStep()">Next: Requirements →</div>
+        </div>
+      </div>
+
+      <!-- Step 2: Special Requirements -->
+      <div id="concierge-step-2" style="display:none">
+        <div class="label" style="margin-bottom:0.8rem">Step 3 of 4</div>
+        <div class="display-md" style="margin-bottom:0.5rem;color:var(--pearl)">Special Requirements</div>
+        <p class="body-refined" style="font-size:0.88rem;margin-bottom:2.5rem">The more we know, the more precisely we can architect your experience.</p>
+        <div style="display:flex;flex-direction:column;gap:2rem">
+          <div>
+            <div class="form-label">Dietary requirements</div>
+            <input class="form-field" id="dietary" placeholder="e.g. Kosher, plant-based, severe nut allergy…"/>
+          </div>
+          <div>
+            <div class="form-label">Security considerations</div>
+            <select class="form-field form-select" id="security">
+              <option style="background:var(--carbon)" value="">None required</option>
+              <option style="background:var(--carbon)">Discreet advance team</option>
+              <option style="background:var(--carbon)">Full security detail (2–4 agents)</option>
+              <option style="background:var(--carbon)">Executive protection (5+ agents)</option>
+            </select>
+          </div>
+          <div>
+            <div class="form-label">Aviation preference</div>
+            <select class="form-field form-select" id="aviation">
+              <option style="background:var(--carbon)" value="">No aviation required</option>
+              <option style="background:var(--carbon)">Charter flight (commercial airport)</option>
+              <option style="background:var(--carbon)">Private jet from FBO</option>
+              <option style="background:var(--carbon)">Our fleet — G700</option>
+              <option style="background:var(--carbon)">Our fleet — Bombardier 7500</option>
+              <option style="background:var(--carbon)">Helicopter only / remote access</option>
+            </select>
+          </div>
+          <div>
+            <div class="form-label">Approximate investment level</div>
+            <select class="form-field form-select" id="budget">
+              <option style="background:var(--carbon)" value="">Prefer not to specify</option>
+              <option style="background:var(--carbon)">$25,000 – $75,000</option>
+              <option style="background:var(--carbon)">$75,000 – $200,000</option>
+              <option style="background:var(--carbon)">$200,000 – $500,000</option>
+              <option style="background:var(--carbon)">$500,000+</option>
+              <option style="background:var(--carbon)">Unlimited — best possible</option>
+            </select>
+          </div>
+          <div>
+            <div class="form-label">Additional context</div>
+            <textarea class="form-field" id="additional" rows="4" placeholder="Occasion, childhood dream, specific request you think is impossible…" style="resize:none"></textarea>
+          </div>
+        </div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.5rem">
+          <div class="btn-ghost" onclick="prevStep()" style="font-size:0.6rem">← Back</div>
+          <div class="btn-gold" onclick="nextStep()">Next: Contact →</div>
+        </div>
+      </div>
+
+      <!-- Step 3: Secure Contact -->
+      <div id="concierge-step-3" style="display:none">
+        <div class="label" style="margin-bottom:0.8rem">Step 4 of 4</div>
+        <div class="display-md" style="margin-bottom:0.5rem;color:var(--pearl)">Secure Contact</div>
+        <p class="body-refined" style="font-size:0.88rem;margin-bottom:2.5rem">Your information is encrypted. Our team will contact you through your preferred channel only.</p>
+        <div style="display:flex;flex-direction:column;gap:2rem">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem">
+            <div><div class="form-label">Given name</div><input class="form-field" id="c-fname" placeholder="First name"/></div>
+            <div><div class="form-label">Family name</div><input class="form-field" id="c-lname" placeholder="Last name or initial"/></div>
+          </div>
+          <div>
+            <div class="form-label">Email address</div>
+            <input class="form-field" type="email" id="c-email" placeholder="Preferred secure email"/>
+          </div>
+          <div>
+            <div class="form-label">Phone (optional)</div>
+            <input class="form-field" id="c-phone" placeholder="+1 000 000 0000"/>
+          </div>
+          <div>
+            <div class="form-label">Preferred contact method</div>
+            <select class="form-field form-select" id="contact-pref">
+              <option style="background:var(--carbon)">Email</option>
+              <option style="background:var(--carbon)">Phone call</option>
+              <option style="background:var(--carbon)">Encrypted message (Signal)</option>
+              <option style="background:var(--carbon)">Referral channel</option>
+            </select>
+          </div>
+
+          <!-- Calendar placeholder -->
+          <div>
+            <div class="form-label" style="margin-bottom:1rem">Preferred consultation time (optional)</div>
+            <div style="border:1px solid rgba(201,169,110,0.15);padding:1.5rem;background:rgba(201,169,110,0.03)">
+              <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:0.4rem;text-align:center;margin-bottom:0.8rem">
+                <div class="label" style="opacity:0.4;font-size:0.5rem">Mo</div><div class="label" style="opacity:0.4;font-size:0.5rem">Tu</div><div class="label" style="opacity:0.4;font-size:0.5rem">We</div><div class="label" style="opacity:0.4;font-size:0.5rem">Th</div><div class="label" style="opacity:0.4;font-size:0.5rem">Fr</div><div class="label" style="opacity:0.4;font-size:0.5rem">Sa</div><div class="label" style="opacity:0.4;font-size:0.5rem">Su</div>
+              </div>
+              <div id="mini-calendar" style="display:grid;grid-template-columns:repeat(7,1fr);gap:0.4rem;text-align:center"></div>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:flex-start;gap:0.8rem">
+            <input type="checkbox" id="nda-check" style="margin-top:3px;accent-color:var(--gold)"/>
+            <label for="nda-check" style="font-size:0.72rem;color:var(--mist);line-height:1.6;cursor:pointer">I understand that all information shared with Apex Horizon is held in strict confidence under NDA, and that I may request a formal Non-Disclosure Agreement before disclosing any identifying details.</label>
+          </div>
+        </div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.5rem">
+          <div class="btn-ghost" onclick="prevStep()" style="font-size:0.6rem">← Back</div>
+          <div class="btn-gold" onclick="submitConcierge()">Submit Inquiry →</div>
+        </div>
+        <p style="font-size:0.65rem;color:var(--mist);margin-top:1.5rem;line-height:1.7;opacity:0.6">⬤ 256-bit encrypted submission. No third-party sharing. All inquiries received personally by our team.</p>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     VIEW: EDITORIAL
+═══════════════════════════════════════════════════ -->
+<div class="view" id="view-editorial">
+
+  <!-- 1. HERO -->
+  <section class="parallax-hero" style="height:70vh">
+    <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=1920&auto=format&fit=crop')"></div>
+    <div class="hero-overlay"></div>
+    <div class="container" style="position:relative;z-index:2">
+      <div class="label fade-reveal" style="margin-bottom:1rem">The Apex Horizon Editorial</div>
+      <div class="display-xl fade-reveal fade-delay-1" style="max-width:680px">Writing for<br/><em style="color:var(--gold)">the Rare</em></div>
+      <p class="body-refined fade-reveal fade-delay-2" style="max-width:440px;margin-top:1.5rem">Long-form essays on travel, culture, gastronomy, and the philosophy of exploration. Written by those who have been.</p>
+    </div>
+  </section>
+
+  <!-- 2. CATEGORY FILTERS -->
+  <section style="background:var(--void);padding:2rem 0;border-bottom:1px solid rgba(255,255,255,0.05)">
+    <div class="container">
+      <div style="display:flex;gap:2rem;align-items:center;flex-wrap:wrap">
+        <button class="editorial-filter active" data-cat="all" onclick="filterEditorial(this,'all')" style="background:none;border:none;font-family:'Raleway',sans-serif;font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);cursor:pointer;padding-bottom:0.4rem;border-bottom:1px solid var(--gold)">All</button>
+        <button class="editorial-filter" data-cat="gastronomy" onclick="filterEditorial(this,'gastronomy')" style="background:none;border:none;font-family:'Raleway',sans-serif;font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--mist);cursor:pointer">Gastronomy</button>
+        <button class="editorial-filter" data-cat="wellness" onclick="filterEditorial(this,'wellness')" style="background:none;border:none;font-family:'Raleway',sans-serif;font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--mist);cursor:pointer">Wellness</button>
+        <button class="editorial-filter" data-cat="adventure" onclick="filterEditorial(this,'adventure')" style="background:none;border:none;font-family:'Raleway',sans-serif;font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--mist);cursor:pointer">Adventure</button>
+        <button class="editorial-filter" data-cat="philosophy" onclick="filterEditorial(this,'philosophy')" style="background:none;border:none;font-family:'Raleway',sans-serif;font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--mist);cursor:pointer">Philosophy</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FEATURED ESSAY -->
+  <section class="section-pad" style="background:var(--obsidian)">
+    <div class="container-wide">
+      <div style="padding:0 2.5rem">
+        <div class="label fade-reveal" style="margin-bottom:1rem">Featured Essay</div>
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:5rem;align-items:start" class="fade-reveal fade-delay-1">
+          <div>
+            <div class="img-zoom" style="height:480px;margin-bottom:2rem">
+              <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?q=80&w=1000&auto=format&fit=crop" alt="Antarctica Essay" class="img-moody"/>
+            </div>
+            <div style="display:flex;gap:1rem;align-items:center;margin-bottom:1.2rem">
+              <span style="display:inline-block;padding:0.3rem 0.8rem;border:1px solid rgba(201,169,110,0.3);font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold)">Adventure</span>
+              <span style="font-size:0.72rem;color:var(--mist)">12 min read</span>
+            </div>
+            <div class="display-md" style="color:var(--pearl);margin-bottom:1.2rem">The Sound of Nothing: 48 Hours at the End of the World</div>
+            <p class="body-refined" style="font-size:1rem;margin-bottom:1.5rem">There is a particular quality of silence in Antarctica that is unlike anything else on earth. It is not the absence of sound — it is the presence of something deeper. On our private icebreaker expedition to the Weddell Sea, I experienced something I can only describe as geological intimacy…</p>
+            <div style="display:flex;align-items:center;gap:1rem">
+              <div style="width:40px;height:40px;border-radius:50%;overflow:hidden">
+                <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=100&auto=format&fit=crop" style="width:100%;height:100%;object-fit:cover"/>
+              </div>
+              <div>
+                <div style="font-size:0.82rem;color:var(--pearl)">Dr. Marcus Webb</div>
+                <div class="label" style="opacity:0.5;font-size:0.55rem">Marine Biologist · Expedition Naturalist</div>
+              </div>
+            </div>
+          </div>
+          <div style="padding-top:2rem">
+            <div class="label" style="margin-bottom:1.5rem;opacity:0.5">From the Essay</div>
+            <blockquote style="border-left:2px solid var(--gold);padding-left:1.5rem;margin-bottom:2rem">
+              <p style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-style:italic;color:var(--pearl);line-height:1.5">"The ice speaks in frequencies you feel in your chest, not your ears. The glacier breathes. At 3am under full polar daylight, I understood what it means to be a visitor on this planet."</p>
+            </blockquote>
+            <div class="label" style="margin-bottom:1rem;opacity:0.5">Related Expeditions</div>
+            <div style="display:flex;flex-direction:column;gap:0.8rem">
+              <div style="display:flex;gap:0.8rem;align-items:center;cursor:pointer" onclick="navigate('expeditions')">
+                <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=80&auto=format&fit=crop" style="width:60px;height:60px;object-fit:cover"/>
+                <div><div style="font-size:0.8rem;color:var(--pearl)">White Silence Expedition</div><div class="label" style="opacity:0.4;font-size:0.55rem">Antarctica</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MASONRY GRID -->
+  <section class="section-pad" style="background:var(--carbon)">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3rem">
+        <div class="label fade-reveal">Latest Essays</div>
+        <div class="label fade-reveal" style="opacity:0.4;font-size:0.55rem">14 Essays Published</div>
+      </div>
+      <div class="masonry fade-reveal" id="editorial-grid"></div>
+    </div>
+  </section>
+
+  <!-- 5. AUTHOR BIOS -->
+  <section class="section-pad" style="background:var(--void)">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:3.5rem">
+        <div class="label fade-reveal">Our Writers</div>
+        <div class="display-md fade-reveal fade-delay-1" style="margin-top:0.5rem">Experts. Explorers. Authors.</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2rem">
+        <div class="fade-reveal" style="text-align:center">
+          <div style="width:80px;height:80px;border-radius:50%;overflow:hidden;margin:0 auto 1rem;border:1px solid rgba(201,169,110,0.15)">
+            <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=200&auto=format&fit=crop" style="width:100%;height:100%;object-fit:cover"/>
+          </div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--pearl);margin-bottom:0.3rem">Dr. Marcus Webb</div>
+          <div class="label" style="opacity:0.4;font-size:0.55rem;margin-bottom:0.6rem">Marine Biologist</div>
+          <p style="font-size:0.75rem;color:var(--mist);line-height:1.6">9 Antarctic seasons. National Geographic contributor. Expert in deep-sea environments.</p>
+        </div>
+        <div class="fade-reveal fade-delay-1" style="text-align:center">
+          <div style="width:80px;height:80px;border-radius:50%;overflow:hidden;margin:0 auto 1rem;border:1px solid rgba(201,169,110,0.15)">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=200&auto=format&fit=crop" style="width:100%;height:100%;object-fit:cover"/>
+          </div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--pearl);margin-bottom:0.3rem">Amélie Fontaine</div>
+          <div class="label" style="opacity:0.4;font-size:0.55rem;margin-bottom:0.6rem">Gastronomic Curator</div>
+          <p style="font-size:0.75rem;color:var(--mist);line-height:1.6">Former sommelier at El Bulli. Author of 'The Geography of Taste'. Writes on food as expedition.</p>
+        </div>
+        <div class="fade-reveal fade-delay-2" style="text-align:center">
+          <div style="width:80px;height:80px;border-radius:50%;overflow:hidden;margin:0 auto 1rem;border:1px solid rgba(201,169,110,0.15)">
+            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=200&auto=format&fit=crop" style="width:100%;height:100%;object-fit:cover"/>
+          </div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--pearl);margin-bottom:0.3rem">Tariq Al-Rashid</div>
+          <div class="label" style="opacity:0.4;font-size:0.55rem;margin-bottom:0.6rem">High Altitude Specialist</div>
+          <p style="font-size:0.75rem;color:var(--mist);line-height:1.6">Summited 7 of 8000m peaks. Develops bespoke Himalayan programs for private clients.</p>
+        </div>
+        <div class="fade-reveal fade-delay-3" style="text-align:center">
+          <div style="width:80px;height:80px;border-radius:50%;overflow:hidden;margin:0 auto 1rem;border:1px solid rgba(201,169,110,0.15)">
+            <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?q=80&w=200&auto=format&fit=crop" style="width:100%;height:100%;object-fit:cover"/>
+          </div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--pearl);margin-bottom:0.3rem">Elena Voss</div>
+          <div class="label" style="opacity:0.4;font-size:0.55rem;margin-bottom:0.6rem">Wellness Philosopher</div>
+          <p style="font-size:0.75rem;color:var(--mist);line-height:1.6">Trained in Tibetan medical traditions. Designs mindfulness expeditions in remote monasteries.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. MORE IMAGES IN EDITORIAL -->
+  <section class="section-pad-sm" style="background:var(--obsidian)">
+    <div class="container-wide">
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:0.8rem;padding:0 2.5rem">
+        <div class="img-zoom fade-reveal" style="height:220px"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=400&auto=format&fit=crop" alt="Fine Dining" class="img-moody"/></div>
+        <div class="img-zoom fade-reveal fade-delay-1" style="height:220px;margin-top:1.5rem"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=400&auto=format&fit=crop" alt="Alps" class="img-moody"/></div>
+        <div class="img-zoom fade-reveal fade-delay-2" style="height:220px"><img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?q=80&w=400&auto=format&fit=crop" alt="Japan" class="img-moody"/></div>
+        <div class="img-zoom fade-reveal fade-delay-3" style="height:220px;margin-top:1.5rem"><img src="https://images.unsplash.com/photo-1499678329028-101435549a4e?q=80&w=400&auto=format&fit=crop" alt="Beach" class="img-moody"/></div>
+        <div class="img-zoom fade-reveal fade-delay-4" style="height:220px"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=400&auto=format&fit=crop" alt="Forest" class="img-moody"/></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. HORIZON CLUB NEWSLETTER -->
+  <section class="section-pad" style="background:var(--carbon)">
+    <div class="container">
+      <div style="max-width:560px;margin:0 auto;text-align:center">
+        <div class="label fade-reveal" style="margin-bottom:1rem">The Horizon Club</div>
+        <div class="gold-line gold-line-center fade-reveal fade-delay-1"></div>
+        <div class="display-md fade-reveal fade-delay-2" style="margin-top:0.8rem;margin-bottom:1.2rem">Rare Dispatches from the Edge</div>
+        <p class="body-refined fade-reveal fade-delay-3" style="font-size:0.9rem;margin-bottom:2.5rem">Four times a year, our editors produce a private journal: off-record conversations with world leaders, unpublished expedition journals, and exclusive offers to our inner circle.</p>
+        <div class="fade-reveal" style="display:flex;gap:0;max-width:420px;margin:0 auto">
+          <input class="form-field" id="newsletter-email" placeholder="your@email.com" style="flex:1;border-bottom-right-radius:0;border-right:none"/>
+          <div class="btn-gold" style="white-space:nowrap;padding:0.9rem 1.8rem;font-size:0.6rem" onclick="subscribeNewsletter()">Join the Club</div>
+        </div>
+        <p style="font-size:0.65rem;color:var(--mist);margin-top:1rem;opacity:0.6">Unsubscribe at any time. Your address is never shared.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. SOCIAL SHARE + RELATED READING -->
+  <section class="section-pad" style="background:var(--void)">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6rem">
+        <div class="fade-reveal">
+          <div class="label" style="margin-bottom:1.5rem;opacity:0.5">Share this Issue</div>
+          <div style="display:flex;gap:1.2rem;flex-wrap:wrap">
+            <div class="btn-ghost" style="font-size:0.58rem;padding:0.6rem 1.2rem" onclick="showToast('Link copied to clipboard','success')">Copy Link</div>
+            <div class="btn-ghost" style="font-size:0.58rem;padding:0.6rem 1.2rem" onclick="showToast('Opening Twitter…','success')">Twitter / X</div>
+            <div class="btn-ghost" style="font-size:0.58rem;padding:0.6rem 1.2rem" onclick="showToast('Opening LinkedIn…','success')">LinkedIn</div>
+          </div>
+        </div>
+        <div class="fade-reveal fade-delay-1">
+          <div class="label" style="margin-bottom:1.5rem;opacity:0.5">Related Reading</div>
+          <div style="display:flex;flex-direction:column;gap:1.2rem" id="related-reading"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     JAVASCRIPT ENGINE
+═══════════════════════════════════════════════════ -->
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// ─── ROUTER ───
+const VIEWS = ['discover','expeditions','jet','concierge','editorial'];
+let currentView = 'discover';
+let scrollTriggers = [];
+
+function navigate(view) {
+  if (!VIEWS.includes(view)) view = 'discover';
+  // Kill all ScrollTriggers to prevent leaks
+  scrollTriggers.forEach(st => st.kill());
+  scrollTriggers = [];
+  ScrollTrigger.getAll().forEach(t => t.kill());
+
+  // Cross-fade transition
+  const outEl = document.getElementById('view-' + currentView);
+  const inEl = document.getElementById('view-' + view);
+  if (!outEl || !inEl) return;
+
+  gsap.to(outEl, { opacity:0, duration:0.35, ease:'power2.out', onComplete:() => {
+    outEl.classList.remove('active');
+    inEl.classList.add('active');
+    gsap.fromTo(inEl, { opacity:0 }, { opacity:1, duration:0.5, ease:'power2.out' });
+    window.scrollTo({ top:0, behavior:'instant' });
+    currentView = view;
+
+    // Update nav
+    document.querySelectorAll('.nav-link').forEach(l => {
+      l.classList.toggle('active', l.dataset.view === view);
+    });
+
+    // Re-initialize animations
+    setTimeout(() => {
+      initFadeReveals();
+      initViewSpecific(view);
+    }, 50);
+    history.pushState({ view }, '', '#' + view);
+  }});
+}
+
+window.addEventListener('popstate', e => {
+  const v = location.hash.replace('#','') || 'discover';
+  navigate(v);
+});
+
+// ─── CURSOR ───
+const dot = document.getElementById('cursor-dot');
+const ring = document.getElementById('cursor-ring');
+let mouseX=0, mouseY=0, ringX=0, ringY=0;
+
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  gsap.to(dot, { x: mouseX, y: mouseY, duration:0.05 });
+});
+
+(function cursorLoop() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  ring.style.left = ringX + 'px';
+  ring.style.top = ringY + 'px';
+  requestAnimationFrame(cursorLoop);
+})();
+
+document.querySelectorAll('button,a,.btn-ghost,.btn-gold,.nav-link,.expedition-card,.img-zoom,.mobile-nav-link').forEach(el => {
+  el.addEventListener('mouseenter', () => document.body.classList.add('cursor-expand'));
+  el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-expand'));
+});
+
+// ─── NAVBAR SCROLL ───
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  updateReadingBar();
+});
+
+function updateReadingBar() {
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = total > 0 ? (window.scrollY / total) * 100 : 0;
+  document.getElementById('reading-bar').style.width = pct + '%';
+}
+
+// ─── FADE REVEALS (IntersectionObserver fallback + GSAP) ───
+function initFadeReveals() {
+  const els = document.querySelectorAll('#view-' + currentView + ' .fade-reveal');
+  els.forEach(el => el.classList.remove('in'));
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+  els.forEach(el => obs.observe(el));
+}
+
+// ─── VIEW-SPECIFIC INIT ───
+function initViewSpecific(view) {
+  if (view === 'discover') initDiscover();
+  if (view === 'expeditions') initItinerary();
+  if (view === 'jet') initJetFAQ();
+  if (view === 'concierge') initConciergeForm();
+  if (view === 'editorial') { initEditorialGrid(); initRelatedReading(); }
+}
+
+// ─── DISCOVER INIT ───
+function initDiscover() {
+  updateTimezones();
+  setInterval(updateTimezones, 60000);
+}
+
+function updateTimezones() {
+  const zones = {
+    'tz-ny': 'America/New_York',
+    'tz-ldn': 'Europe/London',
+    'tz-dxb': 'Asia/Dubai',
+    'tz-sgp': 'Asia/Singapore'
+  };
+  const fmt = { hour:'2-digit', minute:'2-digit', hour12:false };
+  for (const [id, tz] of Object.entries(zones)) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = new Date().toLocaleTimeString('en-GB', { ...fmt, timeZone: tz });
+  }
+}
+
+// ─── ITINERARY ───
+function initItinerary() {
+  const days = [
+    { day:'Day 1–2', title:'Ushuaia Embarkation', desc:'Private jet to Ushuaia. Transfer by helicopter to the private icebreaker. Champagne briefing. First sight of Drake Passage.' },
+    { day:'Day 3–4', title:'Drake Passage Crossing', desc:'Whale watching with resident marine biologist. Photography briefing. Evening lecture on Antarctic ecology in the private theatre.' },
+    { day:'Day 5–6', title:'South Shetland Islands', desc:'First ice landing. Chinstrap penguin rookery. Zodiac cruising through iceberg fields. Private champagne on an ice shelf.' },
+    { day:'Day 7–8', title:'Antarctic Peninsula', desc:'Helicopter flight over the peninsula. Optional camping on the ice sheet. Polar plunge for the bold.' },
+    { day:'Day 9–10', title:'Weddell Sea', desc:'Emperor penguin colony access (permit required, arranged). Overnight at the edge of the Ross Ice Shelf. Aurora Australis photography session.' },
+    { day:'Day 11–12', title:'Deep Interior', desc:'Snowcat traverse to the interior plateau. Silence like you have never experienced. Private dinner for two at 83°S.' },
+    { day:'Day 13–14', title:'Return North', desc:'Final morning on ice. Return crossing. Debriefing and curated photo book delivered within 72 hours. Transfer home.' },
+  ];
+  const container = document.getElementById('itinerary-list');
+  if (!container) return;
+  container.innerHTML = days.map((d, i) => `
+    <div style="display:flex;gap:2rem;margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,0.05)" class="fade-reveal">
+      <div style="flex-shrink:0;padding-top:0.2rem">
+        <div class="label" style="color:var(--gold);font-size:0.58rem;white-space:nowrap">${d.day}</div>
+      </div>
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--pearl);margin-bottom:0.5rem">${d.title}</div>
+        <p style="font-size:0.82rem;color:var(--mist);line-height:1.7">${d.desc}</p>
+      </div>
+    </div>`).join('');
+  initFadeReveals();
+}
+
+// ─── JET FAQ ───
+function initJetFAQ() {
+  const faqs = [
+    { q:'How quickly can you arrange a departure?', a:'For our fleet, we can typically arrange departure within 12–48 hours of confirmed booking. For emergency travel, we maintain standby crew arrangements that can enable departure within 6 hours from select FBOs.' },
+    { q:'Can we depart from a private estate or non-commercial airfield?', a:'Yes. Our fleet is certified for operations from short-field and grass-strip airfields in many jurisdictions. We conduct advance route surveys for unusual departure points.' },
+    { q:'How is crew confidentiality handled?', a:'All crew members sign individual NDAs upon joining Apex Horizon. Client identities, itineraries, and conversations are classified. We do not maintain public flight logs.' },
+    { q:'Can we bring pets aboard?', a:'Absolutely. We have transported dogs, cats, and on one occasion, a pair of horses in a specially configured cargo configuration. Advanced notice required for larger animals.' },
+    { q:'Are there restrictions on destinations?', a:'We hold permits for operations in 63 countries including Greenland, Antarctica, and various restricted-access zones. Our operations team handles all diplomatic and customs clearances in advance.' },
+  ];
+  const container = document.getElementById('jet-faq');
+  if (!container) return;
+  container.innerHTML = faqs.map((f, i) => `
+    <div style="border-bottom:1px solid rgba(255,255,255,0.06);padding:1.2rem 0">
+      <div onclick="toggleFAQ(${i})" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer">
+        <div style="font-size:0.88rem;color:var(--pearl);font-family:'EB Garamond',serif">${f.q}</div>
+        <div id="faq-icon-${i}" style="color:var(--gold);font-size:1.2rem;transition:transform 0.3s;flex-shrink:0;margin-left:1rem">+</div>
+      </div>
+      <div id="faq-body-${i}" style="display:none;padding-top:1rem">
+        <p style="font-size:0.82rem;color:var(--mist);line-height:1.75">${f.a}</p>
+      </div>
+    </div>`).join('');
+}
+
+function toggleFAQ(i) {
+  const body = document.getElementById('faq-body-' + i);
+  const icon = document.getElementById('faq-icon-' + i);
+  if (!body) return;
+  const open = body.style.display === 'block';
+  body.style.display = open ? 'none' : 'block';
+  icon.style.transform = open ? 'rotate(0deg)' : 'rotate(45deg)';
+}
+
+// ─── FLEET SWITCHER ───
+function switchFleet(idx) {
+  document.querySelectorAll('.fleet-slide').forEach(s => s.style.display = 'none');
+  document.querySelectorAll('.fleet-tab').forEach(t => {
+    t.style.color = 'var(--mist)';
+    t.style.borderBottom = 'none';
+  });
+  const slide = document.getElementById('fleet-' + idx);
+  if (slide) slide.style.display = 'grid';
+  const tabs = document.querySelectorAll('.fleet-tab');
+  if (tabs[idx]) {
+    tabs[idx].style.color = 'var(--gold)';
+    tabs[idx].style.borderBottom = '1px solid var(--gold)';
+  }
+}
+
+// ─── CONCIERGE MULTI-STEP ───
+let conciergeStep = 0;
+const selectedDests = new Set();
+const destOptions = ['Antarctica','Arctic','Amazon','Sahara Desert','Maldives','Patagonia','Himalayas','Bhutan','Borneo','Iceland','Svalbard','Galapagos','Remote Pacific','Sub-Saharan Africa'];
+const styleOptions = ['Extreme adventure','Cultural immersion','Gastronomic focus','Wellness & restoration','Photography expedition','Marine / diving','Wildlife & nature','Political / historical access'];
+
+function initConciergeForm() {
+  conciergeStep = 0;
+  selectedDests.clear();
+  renderDestPills();
+  renderStyleCheckboxes();
+  renderMiniCal();
+  showConciergeStep(0);
+}
+
+function renderDestPills() {
+  const container = document.getElementById('destination-pills');
+  if (!container) return;
+  container.innerHTML = destOptions.map(d => `
+    <div onclick="toggleDest(this,'${d}')" style="padding:0.5rem 1rem;border:1px solid rgba(201,169,110,0.25);font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;color:var(--mist)" class="dest-pill">${d}</div>`).join('');
+}
+
+function toggleDest(el, name) {
+  if (selectedDests.has(name)) {
+    selectedDests.delete(name);
+    el.style.background = 'transparent';
+    el.style.borderColor = 'rgba(201,169,110,0.25)';
+    el.style.color = 'var(--mist)';
+  } else {
+    selectedDests.add(name);
+    el.style.background = 'rgba(201,169,110,0.1)';
+    el.style.borderColor = 'rgba(201,169,110,0.6)';
+    el.style.color = 'var(--gold)';
+  }
+}
+
+function renderStyleCheckboxes() {
+  const container = document.getElementById('style-checkboxes');
+  if (!container) return;
+  container.innerHTML = styleOptions.map((s, i) => `
+    <label style="display:flex;gap:0.7rem;align-items:center;cursor:pointer;padding:0.6rem;border:1px solid rgba(255,255,255,0.05);transition:border-color 0.3s" onmouseover="this.style.borderColor='rgba(201,169,110,0.2)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.05)'">
+      <input type="checkbox" style="accent-color:var(--gold)" id="style-${i}"/>
+      <span style="font-size:0.75rem;color:var(--mist)">${s}</span>
+    </label>`).join('');
+}
+
+function renderMiniCal() {
+  const cal = document.getElementById('mini-calendar');
+  if (!cal) return;
+  const today = new Date();
+  const days = [];
+  for (let i = 0; i < 28; i++) {
+    const d = new Date(today);
+    d.setDate(today.getDate() + i);
+    days.push(d);
+  }
+  let activeDay = null;
+  cal.innerHTML = days.map((d, i) => {
+    const isWeekend = d.getDay() === 0 || d.getDay() === 6;
+    return `<div onclick="selectCalDay(this,'${d.toISOString().slice(0,10)}')" style="padding:0.4rem 0.2rem;font-size:0.68rem;cursor:pointer;${isWeekend?'opacity:0.35':'color:var(--silver)'};transition:all 0.2s;border-radius:2px" class="cal-day">${d.getDate()}</div>`;
+  }).join('');
+}
+
+function selectCalDay(el, date) {
+  document.querySelectorAll('.cal-day').forEach(d => { d.style.background='transparent'; d.style.color='var(--silver)'; });
+  el.style.background = 'var(--gold)';
+  el.style.color = 'var(--obsidian)';
+}
+
+function updateTime() {
+    const options = { hour: '2-digit', minute: '2-digit', hour12: false };
+    document.getElementById('tz-ny').textContent = new Date().toLocaleTimeString('en-US', { ...options, timeZone: 'America/New_York' });
+    document.getElementById('tz-ldn').textContent = new Date().toLocaleTimeString('en-GB', { ...options, timeZone: 'Europe/London' });
+    document.getElementById('tz-dxb').textContent = new Date().toLocaleTimeString('en-GB', { ...options, timeZone: 'Asia/Dubai' });
+    document.getElementById('tz-sgp').textContent = new Date().toLocaleTimeString('en-GB', { ...options, timeZone: 'Asia/Singapore' });
+  }
+  setInterval(updateTime, 1000);
+  updateTime();
+
+  function navigate(view) {
+    console.log("Navigating to:", view);
+  }
+
+function showConciergeStep(n) {
+  for (let i = 0; i < 4; i++) {
+    const s = document.getElementById('concierge-step-' + i);
+    if (s) s.style.display = i === n ? 'block' : 'none';
+  }
+  document.querySelectorAll('.step-dot').forEach((dot, i) => {
+    dot.classList.toggle('active', i <= n);
+  });
+  conciergeStep = n;
+  const scroll = document.getElementById('concierge-scroll');
+  if (scroll) scroll.scrollTo({ top:0, behavior:'smooth' });
+}
+
+function nextStep() {
+  if (conciergeStep === 3) { submitConcierge(); return; }
+  showConciergeStep(conciergeStep + 1);
+}
+
+function prevStep() {
+  if (conciergeStep > 0) showConciergeStep(conciergeStep - 1);
+}
+
+function submitConcierge() {
+  const email = document.getElementById('c-email');
+  const fname = document.getElementById('c-fname');
+  if (!fname?.value.trim()) { showToast('Please enter your name.', 'error'); return; }
+  if (!email?.value.includes('@')) { showToast('Please enter a valid email address.', 'error'); return; }
+  showToast('Inquiry received. Your expedition architect will respond within 48 hours.', 'success');
+  setTimeout(() => showConciergeStep(0), 2500);
+}
+
+// ─── EDITORIAL ───
+const editorialPosts = [
+  { cat:'gastronomy', title:'Eating at the Ends of the Earth', author:'Amélie Fontaine', read:'8 min', img:'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=600&auto=format&fit=crop', desc:'What does it mean to dine with intention when the nearest restaurant is 2,000 miles away? A meditation on food at the edge of geography.' },
+  { cat:'adventure', title:'Inside the Empty Quarter', author:'Tariq Al-Rashid', read:'11 min', img:'https://images.unsplash.com/photo-1509316785289-025f5b846b35?q=80&w=600&auto=format&fit=crop', desc:'The Rub al Khali is the largest continuous sand desert on Earth. Our private dune camp sits at its heart, beyond the reach of GPS.' },
+  { cat:'wellness', title:'The Monastery at 4,200 Metres', author:'Elena Voss', read:'9 min', img:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=600&auto=format&fit=crop', desc:'Seven days of silence in a 12th-century monastery in Ladakh. No Wi-Fi. No itinerary. No performance. Only presence.' },
+  { cat:'philosophy', title:'On the Ethics of Extreme Travel', author:'Dr. Marcus Webb', read:'14 min', img:'https://images.unsplash.com/photo-1519046904884-53103b34b206?q=80&w=600&auto=format&fit=crop', desc:'What responsibility do the privileged traveler carry? An uncomfortable, necessary conversation about access, impact, and the future of exploration.' },
+  { cat:'adventure', title:'Vertical: A Season in Patagonia', author:'Tariq Al-Rashid', read:'10 min', img:'https://images.unsplash.com/photo-1501854140801-50d01698950b?q=80&w=600&auto=format&fit=crop', desc:'The wind here has a personality. Four weeks climbing in Torres del Paine with a private team, no crowds, and three first ascents.' },
+  { cat:'gastronomy', title:'The Private Vineyard Experience', author:'Amélie Fontaine', read:'6 min', img:'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?q=80&w=600&auto=format&fit=crop', desc:'Burgundy\'s most legendary domaines do not offer public tastings. Getting an invitation requires patience, relationships, and a letter in perfect French.' },
+];
+
+let editorialCat = 'all';
+
+function initEditorialGrid() {
+  renderEditorial(editorialCat);
+  initRelatedReading();
+}
+
+function renderEditorial(cat) {
+  const posts = cat === 'all' ? editorialPosts : editorialPosts.filter(p => p.cat === cat);
+  const container = document.getElementById('editorial-grid');
+  if (!container) return;
+  // Calculate reading time dynamically
+  container.innerHTML = posts.map((p, i) => {
+    const wordCount = p.desc.split(' ').length * 12; // estimated full article
+    const readTime = Math.ceil(wordCount / 200);
+    return `<div class="masonry-item" style="background:var(--graphite);overflow:hidden;cursor:pointer" data-cat="${p.cat}">
+      <div class="img-zoom" style="height:${i % 2 === 0 ? '260' : '200'}px">
+        <img src="${p.img}" alt="${p.title}" style="width:100%;height:100%;object-fit:cover;filter:brightness(0.65)"/>
+      </div>
+      <div style="padding:1.5rem">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem">
+          <span style="display:inline-block;padding:0.25rem 0.7rem;border:1px solid rgba(201,169,110,0.25);font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold)">${p.cat}</span>
+          <span style="font-size:0.65rem;color:var(--mist)">${readTime} min read</span>
+        </div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--pearl);margin-bottom:0.6rem;line-height:1.3">${p.title}</div>
+        <p style="font-size:0.78rem;color:var(--mist);line-height:1.65;margin-bottom:1rem">${p.desc}</p>
+        <div style="font-size:0.68rem;color:var(--mist);opacity:0.6">— ${p.author}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterEditorial(btn, cat) {
+  editorialCat = cat;
+  document.querySelectorAll('.editorial-filter').forEach(b => {
+    b.style.color = 'var(--mist)';
+    b.style.borderBottom = 'none';
+  });
+  btn.style.color = 'var(--gold)';
+  btn.style.borderBottom = '1px solid var(--gold)';
+  renderEditorial(cat);
+}
+
+function initRelatedReading() {
+  const container = document.getElementById('related-reading');
+  if (!container) return;
+  const related = editorialPosts.slice(0,3);
+  container.innerHTML = related.map(r => `
+    <div style="display:flex;gap:1rem;align-items:center;cursor:pointer">
+      <img src="${r.img}" style="width:60px;height:60px;object-fit:cover;flex-shrink:0;filter:brightness(0.7)"/>
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:0.9rem;color:var(--pearl);margin-bottom:0.2rem">${r.title}</div>
+        <div class="label" style="opacity:0.4;font-size:0.52rem">${r.read} read · ${r.cat}</div>
+      </div>
+    </div>`).join('');
+}
+
+// ─── MOBILE MENU ───
+function openMobileMenu() {
+  document.getElementById('mobile-menu').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeMobileMenu() {
+  document.getElementById('mobile-menu').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ─── TOAST ───
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show';
+  if (type === 'error') t.style.borderLeftColor = '#ef4444';
+  else t.style.borderLeftColor = 'var(--gold)';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 4000);
+}
+
+// ─── FORM SUBMIT HELPERS ───
+function submitJetForm() {
+  showToast('Aviation inquiry received. Our team will contact you within 4 hours.', 'success');
+}
+
+function subscribeNewsletter() {
+  const email = document.getElementById('newsletter-email');
+  if (!email?.value.includes('@')) { showToast('Please enter a valid email address.', 'error'); return; }
+  showToast('Welcome to The Horizon Club. Your first dispatch arrives within 48 hours.', 'success');
+  if (email) email.value = '';
+}
+
+// ─── ON LOAD ───
+window.addEventListener('load', () => {
+  // Initial hash routing
+  const hash = location.hash.replace('#','');
+  if (hash && VIEWS.includes(hash)) {
+    currentView = hash;
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + hash)?.classList.add('active');
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.toggle('active', l.dataset.view === hash));
+  }
+
+  // Staggered hero entrance
+  gsap.fromTo('#view-' + currentView, { opacity:0 }, { opacity:1, duration:0.8, ease:'power2.out' });
+
+  initFadeReveals();
+  initViewSpecific(currentView);
+  updateTimezones();
+  setInterval(updateTimezones, 60000);
+
+  // GSAP stagger hero
+  gsap.from('#view-' + currentView + ' .fade-reveal', {
+    y: 30, opacity: 0, duration: 1.1, stagger: 0.15, ease: 'power3.out', delay: 0.4
+  });
+});
+</script>
+</body>
+</html>
